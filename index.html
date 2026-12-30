@@ -3,34 +3,36 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SMMA India | Find the Best Social Media Agency in Your City</title>
-  <meta name="description" content="Discover and compare verified social media marketing agencies (SMMAs) across 8 major Indian cities. Transparent rankings, pricing, and free quotes.">
+  <title>SMMA India — Social Media Agency Index</title>
+  <meta name="description" content="Independent directory of social media marketing agencies across 8 major Indian cities. Compare pricing, verified details, and transparent rankings.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="SMMA India | Top Social Media Marketing Agencies Directory">
-  <meta property="og:description" content="Compare top-ranked SMMAs across Mumbai, Delhi, Bangalore, Hyderabad, Pune, Jaipur, Lucknow, and Ahmedabad.">
+  <meta property="og:title" content="SMMA India — Social Media Agency Index">
+  <meta property="og:description" content="Compare ranked SMMAs across Mumbai, Delhi, Bangalore, Hyderabad, Pune, Jaipur, Lucknow, and Ahmedabad.">
   <meta property="og:url" content="https://smmaindia.vercel.app">
-  <meta name="theme-color" content="#0f172a">
+  <meta name="theme-color" content="#071934">
 
-  <!-- Crisp SVG Favicon (zero /favicon.ico 404) -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%231e3a8a'/%3E%3Cstop offset='100%25' stop-color='%230284c7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' fill='%23fff' font-family='system-ui,sans-serif' font-weight='800' font-size='34'%3ES%3C/text%3E%3C/svg%3E">
+  <!-- Preload primary hero skyline for instant crisp render -->
+  <link rel="preload" as="image" href="./assets/india-skyline.jpg">
+
+  <!-- Minimal geometric favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23071934'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' fill='%23fffdf8' font-family='Georgia,serif' font-size='38'%3ES%3C/text%3E%3C/svg%3E">
 
   <!-- Zero-FOUC theme bootstrap -->
   <script>
     (function () {
       try {
         var saved = localStorage.getItem('smma_india_theme');
-        var dark = saved ? saved === 'dark' : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        var dark = saved ? saved === 'dark' : false;
         if (dark) document.documentElement.classList.add('dark');
       } catch (e) {}
     })();
   </script>
 
-  <!-- Fonts: Plus Jakarta Sans + Inter + JetBrains Mono -->
+  <!-- Typography: Instrument Serif + DM Sans + IBM Plex Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 
-  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -38,451 +40,411 @@
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Inter', 'system-ui', 'sans-serif'],
-            display: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
-            mono: ['JetBrains Mono', 'ui-monospace', 'monospace']
+            sans: ['DM Sans', 'system-ui', 'sans-serif'],
+            serif: ['Instrument Serif', 'Georgia', 'serif'],
+            mono: ['IBM Plex Mono', 'ui-monospace', 'monospace']
           }
         }
       }
     };
   </script>
 
-  <!-- Custom Design System & Motion -->
   <link rel="stylesheet" href="./assets/styles.css">
-
-  <!-- Supabase JS Client -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
-<body class="font-sans min-h-screen flex flex-col selection:bg-blue-200 selection:text-blue-950 dark:selection:bg-blue-900 dark:selection:text-blue-100">
+<body class="min-h-screen flex flex-col selection:bg-[#f9ede4] selection:text-[#0f1b2d] dark:selection:bg-[#e58a44]/30 dark:selection:text-[#f5f2eb]">
 
-  <!-- Scroll Progress Bar -->
+  <!-- Scroll Progress & Route Sweep -->
   <div id="scroll-progress" aria-hidden="true"></div>
+  <div id="route-sweep" aria-hidden="true"></div>
 
   <!-- ========================================== -->
-  <!-- HEADER / STICKY GLASS NAVIGATION           -->
+  <!-- ADAPTIVE FROSTED GLASS HEADER              -->
   <!-- ========================================== -->
-  <header id="site-header" class="site-header sticky top-0 z-40">
+  <header id="site-header" class="site-header">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
-      <!-- Logo -->
-      <a href="#home" data-action="nav" data-view="home" class="flex items-center gap-2.5 group shrink-0">
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-900 via-blue-700 to-cyan-600 flex items-center justify-center text-white font-display font-extrabold text-lg shadow-sm group-hover:scale-105 transition">
-          S
-        </div>
-        <div class="flex flex-col leading-none">
-          <span class="font-display font-extrabold text-lg sm:text-xl tracking-tight text-slate-950 dark:text-white whitespace-nowrap">
-            SMMA <span class="text-gradient">India</span>
-          </span>
-          <span class="hidden sm:block text-[9px] font-mono uppercase tracking-[0.14em] text-slate-500 dark:text-slate-400 mt-0.5 whitespace-nowrap">
-            Agency Directory
-          </span>
-        </div>
+      <!-- Brand Wordmark -->
+      <a href="#home" data-action="nav" data-view="home" class="flex items-center gap-2.5 shrink-0">
+        <span class="hdr-mark w-8 h-8 rounded-full font-editorial text-xl leading-none flex items-center justify-center transition-colors">S</span>
+        <span class="text-[15px] font-semibold tracking-tight whitespace-nowrap">SMMA India</span>
       </a>
 
-      <!-- Desktop Navigation -->
-      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300" aria-label="Main navigation">
-        <a href="#home" data-action="nav" data-view="home" data-nav-key="home" class="hover:text-slate-950 dark:hover:text-white transition whitespace-nowrap">Home</a>
-        <a href="#directory" data-action="nav" data-view="directory" data-nav-key="directory" class="hover:text-slate-950 dark:hover:text-white transition whitespace-nowrap">Explore All</a>
+      <!-- Desktop Nav -->
+      <nav class="hidden md:flex items-center gap-6 text-[13px] font-medium" aria-label="Main navigation">
+        <a href="#directory" data-action="nav" data-view="directory" data-nav-key="directory" class="hdr-link whitespace-nowrap">Directory</a>
 
         <div class="relative nav-dropdown">
-          <button type="button" class="flex items-center gap-1 hover:text-slate-950 dark:hover:text-white transition py-2 whitespace-nowrap">
+          <button type="button" class="hdr-link inline-flex items-center gap-1 py-2 whitespace-nowrap">
             <span>Cities</span>
-            <svg class="w-3.5 h-3.5 opacity-60" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+            <svg class="w-3 h-3 opacity-70" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
           </button>
-          <div class="nav-dropdown-panel absolute left-0 top-full pt-1 w-56 z-50">
-            <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-xl border border-slate-200 dark:border-slate-700/80 p-2">
+          <div class="nav-dropdown-panel absolute left-0 top-full pt-2 w-56 z-50">
+            <div class="bg-surface text-ink rounded-2xl border border-hairline shadow-2xl p-1.5">
               <div id="nav-cities-dropdown" class="space-y-0.5 max-h-80 overflow-y-auto"></div>
             </div>
           </div>
         </div>
 
-        <a href="#compare" data-action="nav" data-view="compare" data-nav-key="compare" class="hover:text-slate-950 dark:hover:text-white flex items-center gap-1.5 transition whitespace-nowrap">
+        <a href="#compare" data-action="nav" data-view="compare" data-nav-key="compare" class="hdr-link inline-flex items-center gap-1.5 whitespace-nowrap">
           <span>Compare</span>
-          <span id="compare-count-badge" class="hidden px-1.5 py-0.5 bg-blue-100 dark:bg-blue-950 text-blue-800 dark:text-blue-300 font-mono text-[10px] font-bold rounded-full leading-none">0</span>
+          <span id="compare-count-badge" class="hidden font-index text-[10px] px-1.5 py-0.5 rounded-full bg-[#d97834] text-white leading-none">0</span>
         </a>
 
-        <a href="#about" data-action="nav" data-view="about" data-nav-key="about" class="hover:text-slate-950 dark:hover:text-white transition whitespace-nowrap">About</a>
+        <a href="#about" data-action="nav" data-view="about" data-nav-key="about" class="hdr-link whitespace-nowrap">Methodology</a>
       </nav>
 
-      <!-- Right Actions -->
-      <div class="flex items-center gap-2 shrink-0">
-        <!-- Saved Shortlist Shortcut -->
-        <button type="button" data-action="goto-saved" aria-label="View saved shortlist"
-                class="hidden sm:inline-flex relative p-2 rounded-xl text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-rose-500 transition">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
-          <span id="saved-count-badge" class="hidden absolute -top-0.5 -right-0.5 min-w-[16px] h-4 px-1 bg-rose-500 text-white text-[9px] font-bold rounded-full flex items-center justify-center">0</span>
+      <!-- Right Controls (Capsule / Glass Pills) -->
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <button type="button" id="cmd-open-btn" aria-label="Quick search (Ctrl+K)"
+                class="hdr-glass-btn rounded-full px-3 py-1.5 text-xs inline-flex items-center gap-2">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <span class="hidden lg:inline">Search</span>
+          <kbd class="hidden sm:inline font-index text-[10px] opacity-75">⌘K</kbd>
         </button>
 
-        <!-- Dark Mode Toggle -->
-        <button type="button" id="theme-toggle-btn" aria-label="Toggle dark mode"
-                class="p-2 rounded-xl text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white transition">
-          <svg id="theme-icon-moon" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
-          <svg id="theme-icon-sun" class="w-4 h-4 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+        <button type="button" data-action="goto-saved" aria-label="Saved shortlist"
+                class="hidden sm:inline-flex hdr-glass-btn relative p-2 rounded-full">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+          <span id="saved-count-badge" class="hidden absolute -top-1 -right-1 min-w-[16px] h-4 px-1 bg-[#d97834] text-white font-index text-[9px] font-semibold rounded-full flex items-center justify-center">0</span>
         </button>
 
-        <!-- Primary CTA -->
+        <button type="button" id="theme-toggle-btn" aria-label="Toggle theme"
+                class="hdr-glass-btn p-2 rounded-full">
+          <svg id="theme-icon-moon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg id="theme-icon-sun" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        </button>
+
         <a href="#list-agency" data-action="nav" data-view="list-agency"
-           class="bg-slate-900 dark:bg-blue-600 hover:bg-blue-800 dark:hover:bg-blue-500 text-white text-xs font-semibold px-3 sm:px-4 py-2.5 rounded-xl shadow-sm transition inline-flex items-center gap-1.5 whitespace-nowrap">
-          <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"/></svg>
+           class="hdr-cta rounded-full text-xs font-semibold px-3.5 sm:px-4 py-2 whitespace-nowrap inline-flex items-center transition">
           <span class="sm:hidden">List</span>
-          <span class="hidden sm:inline">List Your Agency</span>
+          <span class="hidden sm:inline">List agency</span>
         </a>
 
-        <!-- Mobile Menu Toggle -->
-        <button type="button" id="mobile-nav-btn" aria-label="Toggle menu"
-                class="md:hidden p-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        <button type="button" id="mobile-nav-btn" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav"
+                class="md:hidden hdr-glass-btn p-2 rounded-full">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
         </button>
-      </div>
-    </div>
-
-    <!-- Mobile Navigation Flyout -->
-    <div id="mobile-nav" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 px-4 pt-4 pb-6 space-y-4 shadow-xl">
-      <div class="grid grid-cols-2 gap-2 text-xs font-semibold">
-        <a href="#home" data-action="nav" data-view="home" class="px-3 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 text-slate-900 dark:text-white">Home</a>
-        <a href="#directory" data-action="nav" data-view="directory" class="px-3 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 text-slate-900 dark:text-white">Explore All</a>
-        <a href="#compare" data-action="nav" data-view="compare" class="px-3 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 text-slate-900 dark:text-white">Compare</a>
-        <a href="#saved" data-action="goto-saved" class="px-3 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 text-slate-900 dark:text-white">Saved Shortlist</a>
-      </div>
-      <div>
-        <div class="text-[10px] font-mono font-bold uppercase tracking-wider text-slate-400 mb-2">Launch Cities</div>
-        <div id="mobile-cities-links" class="grid grid-cols-2 gap-2"></div>
-      </div>
-      <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex gap-4 text-xs font-medium text-slate-600 dark:text-slate-400">
-        <a href="#about" data-action="nav" data-view="about">About</a>
-        <a href="#contact" data-action="nav" data-view="contact">Contact</a>
-        <a href="#privacy" data-action="nav" data-view="privacy">Privacy</a>
-        <a href="#terms" data-action="nav" data-view="terms">Terms</a>
       </div>
     </div>
   </header>
 
-  <!-- Toast Stack (top-right on mobile, above compare dock on desktop) -->
-  <div id="toast-container" class="fixed top-20 right-4 sm:top-auto sm:bottom-24 sm:right-5 z-50 flex flex-col gap-2 max-w-sm w-[calc(100vw-2rem)] pointer-events-none" aria-live="polite"></div>
+  <!-- Mobile Nav Scrim + Floating Transparent Frosted Glass Card (outside header so backdrop-filter blurs the real page!) -->
+  <div id="mobile-nav-backdrop" class="mobile-nav-backdrop md:hidden" aria-hidden="true"></div>
+  <div id="mobile-nav" class="mobile-nav-panel md:hidden p-4 space-y-4">
+    <div class="grid grid-cols-2 gap-2 text-xs font-medium">
+      <a href="#home" data-action="nav" data-view="home" class="mnav-pill px-3.5 py-2.5 text-center">Home</a>
+      <a href="#directory" data-action="nav" data-view="directory" class="mnav-pill px-3.5 py-2.5 text-center">Directory</a>
+      <a href="#compare" data-action="nav" data-view="compare" class="mnav-pill px-3.5 py-2.5 text-center">Compare</a>
+      <a href="#saved" data-action="goto-saved" class="mnav-pill px-3.5 py-2.5 text-center">Shortlist</a>
+    </div>
+    <div>
+      <div class="mnav-label font-index text-[10px] uppercase tracking-[0.14em] mb-2 pl-1">Cities</div>
+      <div id="mobile-cities-links" class="grid grid-cols-2 gap-2"></div>
+    </div>
+    <div class="mnav-divider pt-3 border-t flex flex-wrap justify-between gap-3 text-xs px-1">
+      <a href="#about" data-action="nav" data-view="about" class="mnav-foot-link transition">Methodology</a>
+      <a href="#contact" data-action="nav" data-view="contact" class="mnav-foot-link transition">Contact</a>
+      <a href="#privacy" data-action="nav" data-view="privacy" class="mnav-foot-link transition">Privacy</a>
+      <a href="#terms" data-action="nav" data-view="terms" class="mnav-foot-link transition">Terms</a>
+    </div>
+  </div>
 
-  <!-- Floating Compare Dock -->
-  <div id="compare-dock" class="fixed bottom-5 left-1/2 z-40 max-w-md w-[calc(100vw-2rem)]">
-    <div class="bg-slate-900/95 dark:bg-slate-800/95 backdrop-blur-xl text-white border border-slate-700/80 rounded-2xl shadow-2xl px-4 py-3 flex items-center justify-between gap-3">
-      <div class="flex items-center gap-3 min-w-0">
+  <!-- Toast Stack -->
+  <div id="toast-container" class="fixed top-20 right-4 sm:top-auto sm:bottom-24 sm:right-5 z-50 flex flex-col gap-2 max-w-xs w-[calc(100vw-2rem)] pointer-events-none" aria-live="polite"></div>
+
+  <!-- Floating Glass Compare Dock -->
+  <div id="compare-dock" class="fixed bottom-5 left-1/2 z-40 max-w-2xl w-[calc(100vw-1.5rem)]">
+    <div class="dock-surface px-4 py-2.5 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2 min-w-0 overflow-x-auto no-scrollbar">
+        <span id="compare-dock-label" class="font-index text-[11px] text-white/70 pr-1 whitespace-nowrap">0/3</span>
         <div id="compare-dock-avatars" class="flex items-center gap-1.5"></div>
-        <span id="compare-dock-label" class="text-xs font-mono text-slate-300 whitespace-nowrap">0/3 selected</span>
       </div>
       <button type="button" data-action="nav" data-view="compare"
-              class="px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold transition whitespace-nowrap shadow-sm">
-        Compare →
+              class="btn-accent px-4 py-1.5 text-xs whitespace-nowrap shrink-0">
+        Compare
       </button>
     </div>
   </div>
 
-  <!-- MAIN CONTENT -->
+  <!-- MAIN -->
   <main class="flex-grow">
 
     <!-- ========================================== -->
-    <!-- 1. HOME VIEW                               -->
+    <!-- 1. HOME — Full-Bleed India Skyline Hero    -->
     <!-- ========================================== -->
     <section id="view-home" class="page-view">
 
-      <!-- Hero -->
-      <div class="hero-surface border-b border-slate-200/80 dark:border-slate-800/80">
-        <div class="hero-dots" aria-hidden="true"></div>
-        <div class="hero-orb hero-orb-1" aria-hidden="true"></div>
-        <div class="hero-orb hero-orb-2" aria-hidden="true"></div>
-        <div class="hero-orb hero-orb-3" aria-hidden="true"></div>
+      <div class="skyline-hero">
+        <!-- Cross-fading Skyline Layers with Scroll Parallax (100% native 1672x941 resolution) -->
+        <div id="home-skyline-parallax" class="skyline-parallax" aria-hidden="true">
+          <img id="home-bg-a" src="./assets/india-skyline.jpg" alt="" class="skyline-img is-active">
+          <img id="home-bg-b" src="./assets/india-skyline.jpg" alt="" class="skyline-img">
+        </div>
+        <div class="skyline-scrim" aria-hidden="true"></div>
+        <div class="skyline-horizon-fade" aria-hidden="true"></div>
 
-        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 sm:pt-24 pb-16 sm:pb-20 text-center">
-          <div class="hero-enter hero-delay-1 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50/90 dark:bg-blue-950/60 border border-blue-200/80 dark:border-blue-800/70 text-blue-900 dark:text-blue-300 text-xs font-semibold mb-7 shadow-sm backdrop-blur">
-            <span class="pulse-dot w-2 h-2 rounded-full bg-blue-600 dark:bg-blue-400 shrink-0"></span>
-            <span>India's Dedicated Social Media Agency Directory</span>
-          </div>
-
-          <h1 class="hero-enter hero-delay-2 font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl text-slate-950 dark:text-white tracking-tight max-w-4xl mx-auto leading-[1.08]">
-            Find the Best <span class="text-gradient">Social Media Agency</span> in Your City
-          </h1>
-
-          <p class="hero-enter hero-delay-3 mt-5 text-sm sm:text-lg text-slate-600 dark:text-slate-300 max-w-2xl mx-auto leading-relaxed">
-            Discover and compare vetted Instagram, Reels, Paid Ads, and Influencer growth agencies across India — ranked transparently with zero guesswork.
+        <!-- Hero Content floated calmly in the clear twilight sky above the monuments -->
+        <div id="home-hero-content" class="parallax-text relative z-10 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-24 sm:pt-28 pb-56 sm:pb-64 text-center">
+          <p class="hero-enter hero-d1 inline-flex items-center gap-2 glass-pill px-4 py-1.5 font-index text-[10px] sm:text-[11px] uppercase tracking-[0.14em] mb-5">
+            <span id="hero-monument-label">All 8 Cities · India</span>
+            <span class="opacity-45">|</span>
+            <span id="hero-year">2026</span>
           </p>
 
-          <!-- 3-Part Search Command Bar -->
-          <div class="hero-enter hero-delay-4 mt-9 max-w-4xl mx-auto bg-white/95 dark:bg-slate-900/90 backdrop-blur-xl p-2.5 sm:p-3 rounded-2xl shadow-xl shadow-slate-900/5 dark:shadow-black/40 border border-slate-200/90 dark:border-slate-700/80">
-            <form id="hero-search-form" class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-end">
-              <div class="sm:col-span-4 text-left">
-                <label for="hero-query-input" class="block text-[10px] font-mono font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1 ml-1">Agency or Service</label>
-                <div class="relative">
-                  <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
-                  <input id="hero-query-input" type="search" placeholder="e.g. Reels, D2C, Ads..."
-                         class="w-full pl-9 pr-3 py-3 text-xs sm:text-sm font-medium bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-900 dark:text-white focus:bg-white dark:focus:bg-slate-800 focus:ring-2 focus:ring-blue-600 transition">
-                </div>
+          <h1 class="hero-enter hero-d2 font-editorial text-5xl sm:text-6xl lg:text-[74px] text-[#fffdf8] leading-[1.01] tracking-[-0.02em] max-w-4xl mx-auto drop-shadow-[0_4px_24px_rgba(5,17,36,0.42)]">
+            Find India’s finest <em>social media agencies</em>.
+          </h1>
+
+          <p class="hero-enter hero-d3 mt-4 text-sm sm:text-base text-white/90 max-w-xl mx-auto leading-relaxed drop-shadow-[0_2px_10px_rgba(5,17,36,0.5)]">
+            An independent directory across eight iconic cities — scored transparently on one 100-point rubric.
+          </p>
+
+          <!-- Frosted Glass Search Capsule -->
+          <div class="hero-enter hero-d4 mt-7 max-w-4xl mx-auto glass-panel rounded-2xl sm:rounded-full p-2.5 sm:p-2">
+            <form id="hero-search-form" class="grid grid-cols-1 sm:grid-cols-12 gap-2 items-center">
+              <div class="sm:col-span-4 relative">
+                <svg class="w-4 h-4 text-white/70 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input id="hero-query-input" type="search" placeholder="Agency name, reels, ads..."
+                       aria-label="Search agency or service"
+                       class="glass-input w-full rounded-xl sm:rounded-full pl-10 pr-4 py-2.5 sm:py-3 text-sm">
               </div>
 
-              <div class="sm:col-span-3 text-left">
-                <label for="hero-state-select" class="block text-[10px] font-mono font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1 ml-1">State</label>
-                <select id="hero-state-select"
-                        class="w-full py-3 px-3 text-xs sm:text-sm font-medium bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-900 dark:text-white cursor-pointer focus:bg-white dark:focus:bg-slate-800 focus:ring-2 focus:ring-blue-600 transition">
-                  <option value="">All States</option>
+              <div class="sm:col-span-3">
+                <select id="hero-state-select" aria-label="State"
+                        class="glass-input w-full rounded-xl sm:rounded-full px-4 py-2.5 sm:py-3 text-sm cursor-pointer">
+                  <option value="">All states</option>
                 </select>
               </div>
 
-              <div class="sm:col-span-3 text-left">
-                <label for="hero-city-select" class="block text-[10px] font-mono font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1 ml-1">City</label>
-                <select id="hero-city-select"
-                        class="w-full py-3 px-3 text-xs sm:text-sm font-medium bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-900 dark:text-white cursor-pointer focus:bg-white dark:focus:bg-slate-800 focus:ring-2 focus:ring-blue-600 transition">
-                  <option value="">All Cities</option>
+              <div class="sm:col-span-3">
+                <select id="hero-city-select" aria-label="City"
+                        class="glass-input w-full rounded-xl sm:rounded-full px-4 py-2.5 sm:py-3 text-sm cursor-pointer">
+                  <option value="">All cities</option>
                 </select>
               </div>
 
               <div class="sm:col-span-2">
-                <button type="submit"
-                        class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-blue-900 to-blue-600 hover:from-blue-800 hover:to-blue-500 text-white font-semibold text-xs sm:text-sm shadow-md shadow-blue-900/20 transition inline-flex items-center justify-center gap-1.5 group">
-                  <span>Search</span>
-                  <svg class="w-4 h-4 group-hover:translate-x-0.5 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                <button type="submit" class="btn-accent w-full py-2.5 sm:py-3 px-5 text-sm shadow-lg whitespace-nowrap">
+                  Search
                 </button>
               </div>
             </form>
           </div>
 
-          <!-- Quick City Chips -->
-          <div class="hero-enter hero-delay-5 mt-5 flex flex-wrap items-center justify-center gap-2">
-            <span class="text-[11px] font-medium text-slate-400 mr-1">Popular:</span>
-            <div id="hero-quick-cities" class="flex flex-wrap items-center justify-center gap-1.5"></div>
-          </div>
+          <!-- Capsule City Pills (clicking smoothly cross-fades the skyline to THAT city's solo monument!) -->
+          <div class="hero-enter hero-d4 mt-5 flex flex-wrap items-center justify-center gap-1.5 sm:gap-2" id="hero-skyline-pills" role="tablist" aria-label="Preview city monument"></div>
 
-          <!-- Trust Line -->
-          <div class="hero-enter hero-delay-5 mt-7 flex flex-wrap items-center justify-center gap-y-2 gap-x-6 text-xs text-slate-500 dark:text-slate-400">
-            <span class="inline-flex items-center gap-1.5">
-              <svg class="w-4 h-4 text-emerald-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
-              100% Free Quotes
-            </span>
-            <span class="inline-flex items-center gap-1.5">
-              <svg class="w-4 h-4 text-emerald-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
-              Transparent 100-Pt Scoring
-            </span>
-            <span class="inline-flex items-center gap-1.5">
-              <svg class="w-4 h-4 text-emerald-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
-              Side-by-Side Comparison
-            </span>
+          <!-- Quiet Frosted Glass Stat Pill (high contrast clear of monument spires) -->
+          <div id="home-ledger" class="hero-enter hero-d4 mt-5 inline-flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 glass-pill px-5 py-1.5 text-[11px] font-index shadow-lg">
+            <span><strong id="stat-agencies-count" class="text-white font-semibold" data-count-target="0">--</strong> agencies</span>
+            <span class="opacity-40">·</span>
+            <span><strong id="stat-cities-count" class="text-white font-semibold" data-count-target="0">--</strong> cities</span>
+            <span class="opacity-40">·</span>
+            <span><strong id="stat-avg-rating" class="text-[#f7c873] font-semibold" data-count-target="0">--</strong> avg rating</span>
+            <span class="opacity-40">·</span>
+            <span><strong id="stat-services-count" class="text-white font-semibold" data-count-target="0">--</strong> disciplines</span>
           </div>
         </div>
       </div>
 
-      <!-- Live Animated Stats Strip -->
-      <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-7 relative z-20">
-        <div id="home-stats-strip" class="reveal-on-scroll surface-card rounded-2xl p-5 sm:p-6 grid grid-cols-2 lg:grid-cols-4 gap-5 text-center shadow-lg">
+      <!-- Featured / Highest-Ranked Agencies -->
+      <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-14">
+        <div class="reveal flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-7">
           <div>
-            <div id="stat-agencies-count" class="font-display font-extrabold text-2xl sm:text-3xl text-slate-950 dark:text-white font-mono">--</div>
-            <div class="text-xs text-slate-500 dark:text-slate-400 font-medium mt-0.5">Published Agencies</div>
+            <p id="spotlight-badge" class="font-index text-[10px] uppercase tracking-[0.14em] text-accent mb-2">Index leaders · 100-pt score</p>
+            <h2 id="spotlight-heading" class="font-editorial text-4xl text-ink leading-tight">Highest-ranked agencies</h2>
+            <p id="spotlight-subtitle" class="text-sm text-ink-2 mt-1.5 max-w-xl">Switch sort criteria or select a city above to preview its skyline monument.</p>
           </div>
-          <div class="lg:border-l border-slate-100 dark:border-slate-800">
-            <div id="stat-cities-count" class="font-display font-extrabold text-2xl sm:text-3xl text-slate-950 dark:text-white font-mono">--</div>
-            <div class="text-xs text-slate-500 dark:text-slate-400 font-medium mt-0.5">Major Indian Cities</div>
-          </div>
-          <div class="lg:border-l border-slate-100 dark:border-slate-800">
-            <div id="stat-avg-rating" class="font-display font-extrabold text-2xl sm:text-3xl text-amber-500 font-mono">--</div>
-            <div class="text-xs text-slate-500 dark:text-slate-400 font-medium mt-0.5">Average Listed Rating</div>
-          </div>
-          <div class="lg:border-l border-slate-100 dark:border-slate-800">
-            <div id="stat-services-count" class="font-display font-extrabold text-2xl sm:text-3xl text-blue-700 dark:text-blue-400 font-mono">--</div>
-            <div class="text-xs text-slate-500 dark:text-slate-400 font-medium mt-0.5">Core Service Categories</div>
-          </div>
-        </div>
-      </section>
 
-      <!-- Explore by City -->
-      <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-12">
-        <div class="reveal-on-scroll flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-3">
-          <div>
-            <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-blue-700 dark:text-blue-400">Launch Hubs</span>
-            <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-950 dark:text-white mt-1">Explore by City</h2>
-            <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">Browse top-rated social media agencies across India's leading commercial hubs.</p>
-          </div>
-          <a href="#directory" data-action="nav" data-view="directory" class="text-xs font-bold text-blue-700 dark:text-blue-400 hover:underline whitespace-nowrap">
-            View all agencies →
-          </a>
-        </div>
-        <div id="home-cities-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4"></div>
-      </section>
-
-      <!-- Browse by Service -->
-      <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
-        <div class="reveal-on-scroll mb-6">
-          <h3 class="font-display font-bold text-lg text-slate-950 dark:text-white">Browse by Capability</h3>
-          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Jump directly into agencies specializing in what your brand needs most.</p>
-        </div>
-        <div id="home-services-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3"></div>
-      </section>
-
-      <!-- Spotlight (Featured OR Top Rated across India — never empty!) -->
-      <section class="bg-slate-100/70 dark:bg-slate-900/50 border-y border-slate-200/80 dark:border-slate-800/80 py-16">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div class="reveal-on-scroll flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
-            <div>
-              <span id="spotlight-badge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-blue-100 dark:bg-blue-950/60 text-blue-800 dark:text-blue-300 border border-blue-200 dark:border-blue-800/60">
-                Top Ranked Across India
-              </span>
-              <h2 id="spotlight-heading" class="font-display font-extrabold text-2xl sm:text-3xl text-slate-950 dark:text-white mt-2">Highest-Scoring Agencies</h2>
-              <p id="spotlight-subtitle" class="text-sm text-slate-600 dark:text-slate-400 mt-1">Automatically surfaced using our transparent 100-point ranking score across all 8 launch cities.</p>
+          <div class="flex flex-wrap items-center gap-3">
+            <div class="tab-strip overflow-x-auto no-scrollbar max-w-full" role="tablist" aria-label="Spotlight sorting">
+              <button type="button" role="tab" data-home-sort="rank" class="tab-btn is-active">Top scored</button>
+              <button type="button" role="tab" data-home-sort="rating" class="tab-btn">Highest rated</button>
+              <button type="button" role="tab" data-home-sort="reviews" class="tab-btn">Most reviewed</button>
+              <button type="button" role="tab" data-home-sort="price" class="tab-btn">Lowest retainer</button>
             </div>
-            <button type="button" data-action="nav" data-view="compare"
-                    class="px-4 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-800 dark:text-slate-200 hover:border-blue-400 transition whitespace-nowrap self-start sm:self-auto">
-              Open Compare Matrix
-            </button>
+            <a href="#directory" data-action="nav" data-view="directory" class="arrow-nudge btn-ghost px-4 py-2 text-xs inline-flex items-center gap-1.5 whitespace-nowrap">
+              <span>Full directory</span>
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Secondary capsule city filter right above cards -->
+        <div id="home-spotlight-cities" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-5"></div>
+
+        <div id="home-featured-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+      </section>
+
+      <!-- Cities Gallery (each card features that city's solo monument!) -->
+      <section class="border-t border-hairline bg-surface/60 py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="reveal flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-9">
+            <div>
+              <p class="font-index text-[10px] uppercase tracking-[0.14em] text-ink-muted mb-2">Coverage · 8 iconic markets</p>
+              <h2 class="font-editorial text-4xl text-ink leading-tight">Explore by city</h2>
+            </div>
+            <span class="font-index text-xs text-ink-muted">Select a city to view its monument & ranked agencies</span>
           </div>
 
-          <div id="home-featured-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+          <div id="home-cities-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+
+          <div class="reveal mt-12">
+            <h3 class="font-index text-[10px] uppercase tracking-[0.14em] text-ink-muted mb-4">Filter by capability</h3>
+            <div id="home-services-grid" class="flex flex-wrap gap-2"></div>
+          </div>
         </div>
       </section>
 
       <!-- How It Works -->
-      <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center">
-        <div class="reveal-on-scroll">
-          <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-blue-700 dark:text-blue-400">Simple Process</span>
-          <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-950 dark:text-white mt-1">How SMMA India Works</h2>
-          <p class="text-slate-600 dark:text-slate-400 mt-2 max-w-xl mx-auto text-sm">Cut through cherry-picked portfolios and opaque retainers in three focused steps.</p>
+      <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="reveal max-w-xl mb-10">
+          <p class="font-index text-[10px] uppercase tracking-[0.14em] text-ink-muted mb-2">How it works</p>
+          <h2 class="font-editorial text-4xl text-ink leading-tight">Structured hiring, minus the guesswork.</h2>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-12">
-          <div style="--reveal-delay:0ms" class="reveal-on-scroll surface-card surface-card-interactive p-7 rounded-2xl text-left">
-            <div class="w-11 h-11 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-400 font-display font-extrabold text-lg flex items-center justify-center mb-5 border border-blue-100 dark:border-blue-900/60">01</div>
-            <h3 class="font-display font-bold text-base text-slate-950 dark:text-white mb-2">Filter by City & Need</h3>
-            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Narrow down agencies by city, starting retainer budget, minimum rating, verification, and exact services.</p>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div style="--delay:0ms" class="reveal sheet p-7">
+            <span class="font-index text-xs text-accent">01</span>
+            <h3 class="text-base font-semibold text-ink mt-3 mb-2">Pick a city or discipline</h3>
+            <p class="text-[13px] text-ink-2 leading-relaxed">Narrow down agencies by city, starting monthly retainer, listed rating, verification status, and core capabilities.</p>
           </div>
-
-          <div style="--reveal-delay:90ms" class="reveal-on-scroll surface-card surface-card-interactive p-7 rounded-2xl text-left">
-            <div class="w-11 h-11 rounded-xl bg-cyan-50 dark:bg-cyan-950/60 text-cyan-700 dark:text-cyan-400 font-display font-extrabold text-lg flex items-center justify-center mb-5 border border-cyan-100 dark:border-cyan-900/60">02</div>
-            <h3 class="font-display font-bold text-base text-slate-950 dark:text-white mb-2">Compare Side-by-Side</h3>
-            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Shortlist favorites, inspect transparent 100-point score breakdowns, and compare up to 3 agencies in one clean matrix.</p>
+          <div style="--delay:70ms" class="reveal sheet p-7">
+            <span class="font-index text-xs text-accent">02</span>
+            <h3 class="text-base font-semibold text-ink mt-3 mb-2">Inspect the rubric</h3>
+            <p class="text-[13px] text-ink-2 leading-relaxed">Review the transparent 100-point score breakdown on every profile and compare up to three agencies side by side.</p>
           </div>
-
-          <div style="--reveal-delay:180ms" class="reveal-on-scroll surface-card surface-card-interactive p-7 rounded-2xl text-left">
-            <div class="w-11 h-11 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400 font-display font-extrabold text-lg flex items-center justify-center mb-5 border border-emerald-100 dark:border-emerald-900/60">03</div>
-            <h3 class="font-display font-bold text-base text-slate-950 dark:text-white mb-2">Request a Free Quote</h3>
-            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Submit a brief directly to the agency's inbox with your goals and monthly budget — no middleman fees.</p>
+          <div style="--delay:140ms" class="reveal sheet p-7">
+            <span class="font-index text-xs text-accent">03</span>
+            <h3 class="text-base font-semibold text-ink mt-3 mb-2">Send a direct brief</h3>
+            <p class="text-[13px] text-ink-2 leading-relaxed">Submit your project goals and budget directly from the agency page — zero brokerage fees.</p>
           </div>
         </div>
       </section>
 
-      <!-- CTA Banner -->
-      <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
-        <div class="reveal-on-scroll relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-950 via-blue-950 to-blue-900 p-8 sm:p-12 text-white flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-xl">
-          <div class="absolute -right-20 -top-20 w-72 h-72 rounded-full bg-cyan-500/20 blur-3xl pointer-events-none"></div>
-          <div class="relative z-10 max-w-xl">
-            <span class="text-[11px] font-mono uppercase tracking-wider text-cyan-300 font-bold">For Agencies</span>
-            <h3 class="font-display font-extrabold text-2xl sm:text-3xl mt-1">Run a Social Media Agency in India?</h3>
-            <p class="text-blue-200/90 text-sm mt-2 leading-relaxed">Get listed for free, showcase your services, and receive high-intent leads from D2C brands, clinics, restaurants, and startups.</p>
+      <!-- Twilight CTA Band with Full Skyline Peek -->
+      <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+        <div class="reveal relative overflow-hidden rounded-3xl min-h-[240px] flex items-center bg-[#071934] border border-white/10 shadow-xl">
+          <img src="./assets/india-skyline.jpg" alt="" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover object-[center_82%] opacity-60">
+          <div class="absolute inset-0 bg-gradient-to-r from-[#061830]/90 via-[#061830]/70 to-[#061830]/35" aria-hidden="true"></div>
+          <div class="relative z-10 w-full p-8 sm:p-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+            <div class="max-w-xl">
+              <p class="font-index text-[10px] uppercase tracking-[0.14em] text-[#f7c873] mb-2">For agencies</p>
+              <h3 class="font-editorial text-3xl sm:text-4xl text-[#fffdf8] leading-tight">Run a social media agency in India?</h3>
+              <p class="text-sm text-white/85 mt-2">Submit your team for editorial review and be discoverable to brands comparing retainers in your city.</p>
+            </div>
+            <a href="#list-agency" data-action="nav" data-view="list-agency" class="btn-accent px-6 py-3 text-sm whitespace-nowrap shrink-0 shadow-lg">
+              Submit your agency
+            </a>
           </div>
-          <a href="#list-agency" data-action="nav" data-view="list-agency"
-             class="relative z-10 bg-white text-slate-950 hover:bg-blue-50 font-bold text-sm px-6 py-3.5 rounded-xl shadow-lg transition whitespace-nowrap inline-flex items-center gap-2 group">
-            <span>List Your Agency</span>
-            <svg class="w-4 h-4 group-hover:translate-x-0.5 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-          </a>
         </div>
       </section>
     </section>
 
 
     <!-- ========================================== -->
-    <!-- 2. DIRECTORY / CITY LISTING VIEW           -->
+    <!-- 2. DIRECTORY VIEW (Dynamic City Monument!) -->
     <!-- ========================================== -->
     <section id="view-directory" class="page-view hidden">
-      <div class="bg-white dark:bg-slate-900/60 border-b border-slate-200 dark:border-slate-800 py-7">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <nav class="flex items-center text-xs text-slate-500 dark:text-slate-400 gap-2 mb-2.5" aria-label="Breadcrumb">
-            <a href="#home" data-action="nav" data-view="home" class="hover:text-blue-700 dark:hover:text-blue-400">Home</a>
+      <div class="skyline-banner">
+        <div id="dir-skyline-parallax" class="skyline-parallax" aria-hidden="true">
+          <img id="dir-bg-a" src="./assets/india-skyline.jpg" alt="" class="skyline-img is-active">
+          <img id="dir-bg-b" src="./assets/india-skyline.jpg" alt="" class="skyline-img">
+        </div>
+        <div class="skyline-banner-scrim" aria-hidden="true"></div>
+        <div class="skyline-horizon-fade" aria-hidden="true"></div>
+
+        <div class="relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-8">
+          <nav class="flex items-center font-index text-[11px] text-white/75 gap-2 mb-3" aria-label="Breadcrumb">
+            <a href="#home" data-action="nav" data-view="home" class="hover:text-white">Home</a>
             <span>/</span>
-            <span id="listing-breadcrumb-state">All India</span>
+            <span id="listing-breadcrumb-state">India</span>
             <span>/</span>
-            <span id="listing-breadcrumb-city" class="font-semibold text-blue-700 dark:text-blue-400">All Cities</span>
+            <span id="listing-breadcrumb-city" class="text-white">All cities</span>
           </nav>
 
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div>
-              <h1 id="city-listing-heading" class="font-display font-extrabold text-2xl sm:text-4xl text-slate-950 dark:text-white tracking-tight">
-                Browse All <span class="text-gradient">SMMAs in India</span>
+              <p id="dir-monument-pill" class="inline-flex items-center glass-pill px-3 py-1 font-index text-[10px] uppercase tracking-[0.14em] mb-3">
+                All 8 Cities · India
+              </p>
+              <h1 id="city-listing-heading" class="font-editorial text-4xl sm:text-5xl text-[#fffdf8] leading-[1.04] drop-shadow-[0_2px_14px_rgba(5,17,36,0.45)]">
+                All indexed <em>agencies</em>
               </h1>
-              <p id="city-listing-subheading" class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1">
-                Ranked transparently by rating, reviews, completeness, experience, and verification.
+              <p id="city-listing-subheading" class="text-xs sm:text-sm text-white/80 mt-2 max-w-xl">
+                Ordered by our transparent 100-point ranking score. Featured placements appear separately.
               </p>
             </div>
 
-            <!-- Mobile-only filter trigger -->
-            <button type="button" id="mobile-filter-open"
-                    class="lg:hidden inline-flex items-center justify-center gap-2 bg-slate-900 dark:bg-blue-600 text-white px-4 py-2.5 rounded-xl text-xs font-semibold shadow-sm self-start sm:self-auto">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"/></svg>
+            <button type="button" id="mobile-filter-open" class="lg:hidden glass-pill px-4 py-2 text-xs font-semibold inline-flex items-center gap-2 self-start">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><line x1="4" y1="6" x2="20" y2="6"/><line x1="7" y1="12" x2="17" y2="12"/><line x1="10" y1="18" x2="14" y2="18"/></svg>
               <span>Filters</span>
-              <span id="mobile-filter-badge" class="hidden bg-white text-slate-950 text-[10px] font-mono font-bold px-1.5 py-0.5 rounded-full leading-none">0</span>
+              <span id="mobile-filter-badge" class="hidden font-index text-[10px] px-1.5 rounded-full bg-[#d97834] text-white leading-tight">0</span>
             </button>
           </div>
+
+          <!-- Glass Capsule City Switcher (swaps monument photo instantly!) -->
+          <div id="dir-quick-cities" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar mt-6"></div>
         </div>
       </div>
 
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <div class="flex flex-col lg:flex-row gap-7 items-start">
+        <div class="flex flex-col lg:flex-row gap-8 items-start">
 
-          <!-- Desktop Filters Sidebar -->
-          <aside class="hidden lg:block w-72 shrink-0 surface-card p-5 rounded-2xl sticky top-20">
-            <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800 mb-4">
-              <h2 class="font-display font-bold text-sm text-slate-950 dark:text-white flex items-center gap-2">
-                <svg class="w-4 h-4 text-blue-700 dark:text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/></svg>
-                Filters
-              </h2>
-              <button type="button" data-action="reset-filters" class="text-xs font-semibold text-blue-700 dark:text-blue-400 hover:underline">Reset</button>
+          <!-- Desktop Filters -->
+          <aside class="hidden lg:block w-64 shrink-0 sheet p-5 sticky top-20">
+            <div class="flex items-center justify-between pb-3 border-b border-hairline mb-4">
+              <h2 class="font-index text-[11px] uppercase tracking-[0.12em] font-medium text-ink">Filters</h2>
+              <button type="button" data-action="reset-filters" class="text-xs text-ink-muted hover:text-ink underline underline-offset-4">Reset</button>
             </div>
             <div id="desktop-filter-mount"></div>
           </aside>
 
-          <!-- Results Area -->
+          <!-- Results -->
           <div class="flex-1 w-full min-w-0">
-            <!-- Toolbar -->
-            <div class="surface-card p-3.5 sm:p-4 rounded-2xl flex flex-wrap items-center justify-between gap-3 mb-4">
-              <div class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
-                Showing <span id="filtered-agency-count" class="font-mono font-bold text-slate-950 dark:text-white">0</span> agencies in <span id="filtered-city-label" class="font-semibold text-blue-700 dark:text-blue-400">India</span>
+            <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-5 border-b border-hairline">
+              <div class="text-xs text-ink-2">
+                <span id="filtered-agency-count" class="font-index font-semibold text-ink">0</span> results in <span id="filtered-city-label" class="font-medium text-ink">India</span>
               </div>
 
               <div class="flex items-center gap-2 ml-auto">
-                <label for="sort-dropdown" class="text-xs text-slate-500 dark:text-slate-400 hidden sm:inline">Sort:</label>
-                <select id="sort-dropdown" class="text-xs font-semibold bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-2.5 py-2 text-slate-900 dark:text-white">
-                  <option value="rank">Recommended (Score)</option>
-                  <option value="rating">Highest Rating</option>
-                  <option value="reviews">Most Reviews</option>
-                  <option value="price-asc">Price: Low → High</option>
-                  <option value="price-desc">Price: High → Low</option>
-                  <option value="newest">Newest Founded</option>
+                <label for="sort-dropdown" class="font-index text-[10px] uppercase tracking-wider text-ink-muted hidden sm:inline">Sort</label>
+                <select id="sort-dropdown" class="field rounded-full text-xs px-3 py-1.5 font-medium">
+                  <option value="rank">Rank score</option>
+                  <option value="rating">Highest rating</option>
+                  <option value="reviews">Most reviews</option>
+                  <option value="price-asc">Retainer: Low to high</option>
+                  <option value="price-desc">Retainer: High to low</option>
+                  <option value="newest">Newest founded</option>
                 </select>
 
-                <!-- List / Grid Toggle -->
-                <div class="hidden sm:flex items-center gap-1 pl-2 border-l border-slate-200 dark:border-slate-700">
+                <div class="hidden sm:flex items-center gap-0.5 pl-2 border-l border-hairline">
                   <button type="button" data-view-mode="list" aria-label="List view" title="List view">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
                   </button>
                   <button type="button" data-view-mode="grid" aria-label="Grid view" title="Grid view">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
                   </button>
                 </div>
               </div>
             </div>
 
-            <!-- Active Filter Chips -->
             <div id="active-filter-chips" class="hidden flex flex-wrap items-center gap-2 mb-5"></div>
 
-            <!-- Featured Placement -->
-            <div id="listing-featured-wrapper" class="hidden mb-8">
+            <div id="listing-featured-wrapper" class="hidden mb-6">
               <div class="flex items-center gap-2 mb-3">
-                <span class="badge-featured text-white px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider">Featured</span>
-                <span class="text-xs text-slate-500 dark:text-slate-400">Clearly labelled partner placements</span>
+                <span class="tag tag-featured font-index text-[10px]">Featured</span>
+                <span class="text-xs text-ink-muted">Partner placements</span>
               </div>
-              <div id="listing-featured-container" class="space-y-4"></div>
+              <div id="listing-featured-container" class="space-y-3"></div>
             </div>
 
-            <!-- Organic Ranked -->
-            <div id="listing-results-container" class="space-y-4"></div>
+            <div id="listing-results-container" class="space-y-3"></div>
 
-            <!-- Empty State -->
-            <div id="listing-empty-state" class="hidden surface-card p-12 text-center rounded-2xl">
-              <div class="w-14 h-14 bg-slate-100 dark:bg-slate-800 rounded-2xl flex items-center justify-center mx-auto mb-4 text-slate-400">
-                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
-              </div>
-              <h3 class="font-display font-bold text-base text-slate-900 dark:text-white">No agencies match your filters</h3>
-              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 max-w-sm mx-auto">Try clearing a few filters or broadening your search keyword.</p>
-              <button type="button" data-action="reset-filters" class="mt-4 px-4 py-2 bg-slate-900 dark:bg-blue-600 text-white rounded-xl text-xs font-semibold">Reset All Filters</button>
+            <div id="listing-empty-state" class="hidden sheet p-12 text-center space-y-3">
+              <h3 class="font-editorial text-2xl text-ink">No matching agencies</h3>
+              <p class="text-xs text-ink-2 max-w-sm mx-auto">Clear a filter or widen your keyword search to see more results.</p>
+              <button type="button" data-action="reset-filters" class="btn-ink px-5 py-2 text-xs">Reset filters</button>
             </div>
           </div>
         </div>
@@ -491,60 +453,60 @@
 
 
     <!-- ========================================== -->
-    <!-- 3. AGENCY PROFILE VIEW                     -->
+    <!-- 3. AGENCY PROFILE VIEW (With City Monument)-->
     <!-- ========================================== -->
     <section id="view-agency-profile" class="page-view hidden">
-      <div class="bg-white dark:bg-slate-900/60 border-b border-slate-200 dark:border-slate-800 py-8">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div class="flex items-center justify-between gap-4 mb-5">
-            <button type="button" id="profile-back-btn" class="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-700 dark:text-blue-400 hover:underline">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+      <div class="skyline-banner">
+        <img id="profile-bg-img" src="./assets/india-skyline.jpg" alt="" aria-hidden="true" class="skyline-img is-active">
+        <div class="skyline-banner-scrim" aria-hidden="true"></div>
+        <div class="skyline-horizon-fade" aria-hidden="true"></div>
+
+        <div class="relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-8">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+            <button type="button" id="profile-back-btn" class="glass-pill px-3.5 py-1.5 text-xs inline-flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
               <span id="profile-back-label">Back to directory</span>
             </button>
 
             <div class="flex items-center gap-2">
-              <button type="button" id="profile-share-btn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:border-blue-400 transition">
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/></svg>
-                <span class="hidden sm:inline">Share</span>
-              </button>
-              <button type="button" id="profile-save-btn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:border-rose-400 transition">Save</button>
-              <button type="button" id="profile-compare-btn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:border-blue-400 transition">+ Compare</button>
+              <button type="button" id="profile-share-btn" class="glass-pill px-3.5 py-1.5 text-xs">Share</button>
+              <button type="button" id="profile-save-btn" class="glass-pill px-3.5 py-1.5 text-xs">Save</button>
+              <button type="button" id="profile-compare-btn" class="glass-pill px-3.5 py-1.5 text-xs">Compare</button>
             </div>
           </div>
 
-          <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div class="flex flex-col md:flex-row items-start md:items-end justify-between gap-6">
             <div class="flex items-start gap-4 sm:gap-5">
               <div id="profile-avatar-host"></div>
               <div>
                 <div class="flex flex-wrap items-center gap-2">
-                  <h1 id="profile-name" class="font-display font-extrabold text-2xl sm:text-3xl text-slate-950 dark:text-white tracking-tight">Agency Name</h1>
-                  <span id="profile-verified-badge" class="hidden badge-verified text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full">✓ Verified</span>
-                  <span id="profile-featured-badge" class="hidden badge-featured text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full">Featured</span>
+                  <h1 id="profile-name" class="font-editorial text-3xl sm:text-5xl text-[#fffdf8] leading-tight drop-shadow-[0_2px_12px_rgba(5,17,36,0.45)]">Agency Name</h1>
+                  <span id="profile-verified-badge" class="hidden glass-pill px-2.5 py-0.5 font-index text-[10px]">Verified</span>
+                  <span id="profile-featured-badge" class="hidden glass-pill px-2.5 py-0.5 font-index text-[10px]">Featured</span>
                 </div>
-                <p id="profile-tagline" class="text-sm text-slate-600 dark:text-slate-300 mt-1 max-w-xl"></p>
+                <p id="profile-tagline" class="text-sm text-white/85 mt-1 max-w-xl"></p>
 
-                <div class="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs text-slate-600 dark:text-slate-400 mt-3">
-                  <span class="inline-flex items-center gap-1">
-                    <span class="text-amber-500 font-bold text-sm">★</span>
-                    <span id="profile-rating" class="font-bold text-slate-900 dark:text-white"></span>
-                    <span id="profile-reviews-count" class="text-slate-400"></span>
+                <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-white/75 mt-3 font-index">
+                  <span class="inline-flex items-center gap-1 text-white">
+                    <span class="text-[#f7c873]">★</span>
+                    <span id="profile-rating"></span>
+                    <span id="profile-reviews-count" class="text-white/70"></span>
                   </span>
                   <span>·</span>
                   <span id="profile-location"></span>
                   <span>·</span>
-                  <span>Team: <strong id="profile-team-size" class="text-slate-900 dark:text-white"></strong></span>
+                  <span>Team: <span id="profile-team-size" class="text-white"></span></span>
                   <span>·</span>
-                  <span>Founded: <strong id="profile-founded" class="text-slate-900 dark:text-white font-mono"></strong></span>
+                  <span>Est. <span id="profile-founded" class="text-white"></span></span>
                 </div>
               </div>
             </div>
 
-            <!-- External links (automatically hidden when empty) -->
             <div class="flex flex-wrap items-center gap-2 w-full md:w-auto">
-              <a id="profile-website-btn" href="#" target="_blank" rel="noopener noreferrer" class="hidden inline-flex items-center gap-1.5 px-3.5 py-2 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 text-xs font-semibold rounded-xl border border-slate-200 dark:border-slate-700 transition">Website ↗</a>
-              <a id="profile-instagram-btn" href="#" target="_blank" rel="noopener noreferrer" class="hidden inline-flex items-center gap-1.5 px-3.5 py-2 bg-pink-50 dark:bg-pink-950/50 hover:bg-pink-100 text-pink-700 dark:text-pink-300 text-xs font-semibold rounded-xl border border-pink-200 dark:border-pink-800/60 transition">Instagram ↗</a>
-              <a id="profile-linkedin-btn" href="#" target="_blank" rel="noopener noreferrer" class="hidden inline-flex items-center gap-1.5 px-3.5 py-2 bg-blue-50 dark:bg-blue-950/50 hover:bg-blue-100 text-blue-700 dark:text-blue-300 text-xs font-semibold rounded-xl border border-blue-200 dark:border-blue-800/60 transition">LinkedIn ↗</a>
-              <a id="profile-whatsapp-btn" href="#" target="_blank" rel="noopener noreferrer" class="hidden inline-flex items-center gap-1.5 px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl shadow-sm transition">WhatsApp ↗</a>
+              <a id="profile-website-btn" href="#" target="_blank" rel="noopener noreferrer" class="hidden glass-pill px-4 py-2 text-xs">Website ↗</a>
+              <a id="profile-instagram-btn" href="#" target="_blank" rel="noopener noreferrer" class="hidden glass-pill px-4 py-2 text-xs">Instagram ↗</a>
+              <a id="profile-linkedin-btn" href="#" target="_blank" rel="noopener noreferrer" class="hidden glass-pill px-4 py-2 text-xs">LinkedIn ↗</a>
+              <a id="profile-whatsapp-btn" href="#" target="_blank" rel="noopener noreferrer" class="hidden btn-accent px-5 py-2 text-xs">WhatsApp ↗</a>
             </div>
           </div>
         </div>
@@ -553,119 +515,99 @@
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
 
-          <!-- Left Column -->
           <div class="lg:col-span-8 space-y-6">
-            <!-- About -->
-            <div class="surface-card p-6 sm:p-7 rounded-2xl">
-              <h2 class="font-display font-bold text-lg text-slate-950 dark:text-white mb-3">About the Agency</h2>
-              <p id="profile-description" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed whitespace-pre-line"></p>
-              <div class="mt-6 pt-5 border-t border-slate-100 dark:border-slate-800 grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
+            <div class="sheet p-6 sm:p-7">
+              <h2 class="font-index text-[11px] uppercase tracking-[0.12em] text-ink-muted mb-3">Overview</h2>
+              <p id="profile-description" class="text-sm text-ink-2 leading-relaxed whitespace-pre-line"></p>
+              <div class="mt-6 pt-5 border-t border-hairline grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
                 <div>
-                  <span class="text-slate-400 font-mono uppercase tracking-wider text-[10px] block mb-0.5">Location</span>
-                  <span id="profile-address" class="font-semibold text-slate-900 dark:text-white"></span>
+                  <span class="font-index text-[10px] uppercase tracking-wider text-ink-muted block mb-1">Location</span>
+                  <span id="profile-address" class="font-medium text-ink"></span>
                 </div>
                 <div>
-                  <span class="text-slate-400 font-mono uppercase tracking-wider text-[10px] block mb-0.5">Languages</span>
-                  <span id="profile-languages" class="font-semibold text-slate-900 dark:text-white"></span>
+                  <span class="font-index text-[10px] uppercase tracking-wider text-ink-muted block mb-1">Languages</span>
+                  <span id="profile-languages" class="font-medium text-ink"></span>
                 </div>
                 <div>
-                  <span class="text-slate-400 font-mono uppercase tracking-wider text-[10px] block mb-0.5">Starting Retainer</span>
-                  <span id="profile-price-highlight" class="font-bold text-blue-700 dark:text-blue-400 font-mono"></span>
+                  <span class="font-index text-[10px] uppercase tracking-wider text-ink-muted block mb-1">Starting retainer</span>
+                  <span id="profile-price-highlight" class="font-index font-semibold text-ink"></span>
                 </div>
               </div>
             </div>
 
-            <!-- Transparent Score Breakdown with SVG Gauge -->
-            <div class="surface-card p-6 sm:p-7 rounded-2xl">
-              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+            <div class="sheet p-6 sm:p-7">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
                 <div>
-                  <h2 class="font-display font-bold text-lg text-slate-950 dark:text-white">Ranking Score Breakdown</h2>
-                  <p class="text-xs text-slate-500 dark:text-slate-400">Calculated transparently using our public 100-point methodology.</p>
+                  <h2 class="font-index text-[11px] uppercase tracking-[0.12em] text-ink-muted">Score breakdown</h2>
+                  <p class="text-xs text-ink-2 mt-1">Calculated live from the published 100-point rubric.</p>
                 </div>
-                <a href="#about" data-action="nav" data-view="about" class="text-xs font-semibold text-blue-700 dark:text-blue-400 hover:underline whitespace-nowrap">How scoring works →</a>
+                <a href="#about" data-action="nav" data-view="about" class="text-xs text-ink-muted hover:text-ink underline underline-offset-4">Methodology</a>
               </div>
 
-              <div class="flex flex-col sm:flex-row items-center gap-7">
-                <div class="relative w-28 h-28 shrink-0 flex items-center justify-center">
-                  <svg class="w-28 h-28 -rotate-90" viewBox="0 0 96 96" aria-hidden="true">
-                    <defs>
-                      <linearGradient id="scoreGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" stop-color="#1d4ed8"/>
-                        <stop offset="100%" stop-color="#06b6d4"/>
-                      </linearGradient>
-                    </defs>
-                    <circle cx="48" cy="48" r="38" fill="none" stroke="currentColor" stroke-width="8" class="text-slate-100 dark:text-slate-800"/>
-                    <circle id="profile-score-ring" cx="48" cy="48" r="38" fill="none" stroke="url(#scoreGrad)" stroke-width="8" stroke-linecap="round" class="score-ring-progress"/>
+              <div class="flex flex-col sm:flex-row items-center gap-8">
+                <div class="relative w-24 h-24 shrink-0 flex items-center justify-center">
+                  <svg class="w-24 h-24 -rotate-90" viewBox="0 0 96 96" aria-hidden="true">
+                    <circle cx="48" cy="48" r="38" fill="none" stroke="var(--surface-subtle)" stroke-width="6"/>
+                    <circle id="profile-score-ring" cx="48" cy="48" r="38" fill="none" stroke="var(--accent)" stroke-width="6" stroke-linecap="round" class="score-ring-progress"/>
                   </svg>
                   <div class="absolute inset-0 flex flex-col items-center justify-center">
-                    <span id="profile-score-number" class="font-display font-extrabold text-2xl text-slate-950 dark:text-white font-mono leading-none">0</span>
-                    <span class="text-[10px] font-mono text-slate-400">/ 100</span>
+                    <span id="profile-score-number" class="font-index font-semibold text-2xl text-ink leading-none">0</span>
+                    <span class="font-index text-[10px] text-ink-muted mt-0.5">/100</span>
                   </div>
                 </div>
-                <div id="profile-score-bars" class="flex-1 w-full space-y-2.5"></div>
+                <div id="profile-score-bars" class="flex-1 w-full space-y-3"></div>
               </div>
             </div>
 
-            <!-- Services -->
-            <div id="profile-services-card" class="surface-card p-6 sm:p-7 rounded-2xl">
-              <h2 class="font-display font-bold text-lg text-slate-950 dark:text-white mb-3">Core Services</h2>
+            <div id="profile-services-card" class="sheet p-6 sm:p-7">
+              <h2 class="font-index text-[11px] uppercase tracking-[0.12em] text-ink-muted mb-3">Capabilities</h2>
               <div id="profile-services-chips" class="flex flex-wrap gap-2"></div>
             </div>
 
-            <!-- Industries (auto-hidden when none assigned) -->
-            <div id="profile-industries-card" class="hidden surface-card p-6 sm:p-7 rounded-2xl">
-              <h2 class="font-display font-bold text-lg text-slate-950 dark:text-white mb-3">Industries Served</h2>
+            <div id="profile-industries-card" class="hidden sheet p-6 sm:p-7">
+              <h2 class="font-index text-[11px] uppercase tracking-[0.12em] text-ink-muted mb-3">Industries</h2>
               <div id="profile-industries-chips" class="flex flex-wrap gap-2"></div>
             </div>
 
-            <!-- Reviews -->
-            <div class="surface-card p-6 sm:p-7 rounded-2xl">
+            <div class="sheet p-6 sm:p-7">
               <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
                 <div>
-                  <h2 class="font-display font-bold text-lg text-slate-950 dark:text-white">Client Reviews</h2>
-                  <p class="text-xs text-slate-500 dark:text-slate-400">Moderated feedback from brands that worked with this agency.</p>
+                  <h2 class="font-index text-[11px] uppercase tracking-[0.12em] text-ink-muted">Client reviews</h2>
+                  <p class="text-xs text-ink-2 mt-1">Moderated feedback submitted on SMMA India.</p>
                 </div>
-                <button type="button" id="review-modal-open"
-                        class="px-3.5 py-2 bg-blue-50 dark:bg-blue-950/60 hover:bg-blue-100 text-blue-800 dark:text-blue-300 border border-blue-200 dark:border-blue-800/70 rounded-xl text-xs font-bold transition self-start sm:self-auto">
-                  Write a Review
-                </button>
+                <button type="button" id="review-modal-open" class="btn-ghost px-4 py-1.5 text-xs self-start">Write a review</button>
               </div>
-              <p id="profile-reviews-note" class="hidden mb-4 text-xs text-amber-800 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/60 rounded-xl px-3.5 py-2.5"></p>
+              <p id="profile-reviews-note" class="hidden mb-4 text-xs text-ink-2 bg-subtle border border-hairline rounded-xl px-3.5 py-2.5"></p>
               <div id="profile-reviews-list" class="space-y-3"></div>
             </div>
           </div>
 
-          <!-- Sticky Lead Quote Form -->
+          <!-- Sticky Brief Form -->
           <div class="lg:col-span-4 lg:sticky lg:top-20">
-            <div class="surface-card rounded-2xl p-6 shadow-xl relative overflow-hidden">
-              <div class="h-1.5 w-full bg-gradient-to-r from-blue-900 via-blue-600 to-cyan-500 absolute top-0 left-0"></div>
-              <h3 class="font-display font-bold text-lg text-slate-950 dark:text-white mt-1">Get a Free Quote</h3>
-              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 mb-5">
-                Share your goals for <strong id="lead-form-agency-label" class="text-slate-800 dark:text-slate-200">this agency</strong>.
-              </p>
+            <div class="sheet p-6">
+              <p class="font-index text-[10px] uppercase tracking-[0.12em] text-accent mb-1">Direct enquiry</p>
+              <h3 class="font-editorial text-3xl text-ink leading-tight">Request a quote</h3>
+              <p class="text-xs text-ink-2 mt-1 mb-5">Sent for <strong id="lead-form-agency-label" class="text-ink font-medium">this agency</strong>.</p>
 
               <form id="lead-quote-form" class="space-y-3">
                 <input type="hidden" id="lead-agency-id" value="">
                 <input type="text" name="website_hp" tabindex="-1" autocomplete="off" class="hp-field" aria-hidden="true">
 
                 <div>
-                  <label for="lead-name" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Your Name *</label>
-                  <input type="text" id="lead-name" required minlength="2" maxlength="120" placeholder="Rahul Sharma"
-                         class="w-full text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-2.5 text-slate-900 dark:text-white">
+                  <label for="lead-name" class="block text-[11px] font-medium text-ink-2 mb-1">Name *</label>
+                  <input type="text" id="lead-name" required minlength="2" maxlength="120" placeholder="Rahul Sharma" class="field w-full text-xs p-2.5">
                 </div>
                 <div>
-                  <label for="lead-phone" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Phone / WhatsApp *</label>
-                  <input type="tel" id="lead-phone" required placeholder="+91 98765 43210"
-                         class="w-full text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-2.5 text-slate-900 dark:text-white">
+                  <label for="lead-phone" class="block text-[11px] font-medium text-ink-2 mb-1">Phone / WhatsApp *</label>
+                  <input type="tel" id="lead-phone" required placeholder="+91 98765 43210" class="field w-full text-xs p-2.5">
                 </div>
                 <div>
-                  <label for="lead-email" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Work Email</label>
-                  <input type="email" id="lead-email" placeholder="rahul@company.com"
-                         class="w-full text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-2.5 text-slate-900 dark:text-white">
+                  <label for="lead-email" class="block text-[11px] font-medium text-ink-2 mb-1">Work email</label>
+                  <input type="email" id="lead-email" placeholder="rahul@company.com" class="field w-full text-xs p-2.5">
                 </div>
                 <div>
-                  <label for="lead-business-type" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Business Type</label>
-                  <select id="lead-business-type" class="w-full text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-2.5 text-slate-900 dark:text-white">
+                  <label for="lead-business-type" class="block text-[11px] font-medium text-ink-2 mb-1">Business type</label>
+                  <select id="lead-business-type" class="field w-full text-xs p-2.5">
                     <option value="D2C / E-commerce">D2C / E-commerce</option>
                     <option value="Restaurant / Cafe">Restaurant / Cafe</option>
                     <option value="Clinic / Healthcare">Clinic / Healthcare</option>
@@ -673,12 +615,12 @@
                     <option value="Education / EdTech">Education / EdTech</option>
                     <option value="Fashion / Retail">Fashion / Retail</option>
                     <option value="B2B / SaaS">B2B / SaaS</option>
-                    <option value="Other">Other Business</option>
+                    <option value="Other">Other</option>
                   </select>
                 </div>
                 <div>
-                  <label for="lead-budget" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Monthly Budget</label>
-                  <select id="lead-budget" class="w-full text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-2.5 text-slate-900 dark:text-white">
+                  <label for="lead-budget" class="block text-[11px] font-medium text-ink-2 mb-1">Monthly budget</label>
+                  <select id="lead-budget" class="field w-full text-xs p-2.5">
                     <option value="₹25,000 - ₹50,000">₹25,000 – ₹50,000 / mo</option>
                     <option value="₹50,000 - ₹1,00,000">₹50,000 – ₹1,00,000 / mo</option>
                     <option value="₹1,00,000 - ₹2,50,000">₹1,00,000 – ₹2,50,000 / mo</option>
@@ -686,38 +628,30 @@
                   </select>
                 </div>
                 <div>
-                  <label for="lead-message" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Project Goals</label>
-                  <textarea id="lead-message" rows="3" placeholder="e.g. 15 Reels/mo + Meta Ads scaling..."
-                            class="w-full text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-2.5 text-slate-900 dark:text-white"></textarea>
+                  <label for="lead-message" class="block text-[11px] font-medium text-ink-2 mb-1">Brief</label>
+                  <textarea id="lead-message" rows="3" placeholder="Scope, goals, timeline..." class="field w-full text-xs p-2.5"></textarea>
                 </div>
 
-                <button type="submit" id="lead-submit-btn"
-                        class="w-full py-3 bg-gradient-to-r from-blue-900 to-blue-600 hover:from-blue-800 hover:to-blue-500 text-white font-bold text-xs rounded-xl shadow-md transition flex items-center justify-center gap-2">
-                  <span>Send Enquiry</span>
-                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                <button type="submit" id="lead-submit-btn" class="btn-accent w-full py-2.5 text-xs flex items-center justify-center gap-2">
+                  <span>Send enquiry</span>
                 </button>
               </form>
 
-              <div id="lead-success-state" class="hidden text-center py-6 space-y-3">
-                <div class="w-12 h-12 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mx-auto text-xl font-bold">✓</div>
-                <h4 class="font-display font-bold text-slate-950 dark:text-white text-base">Enquiry Received!</h4>
-                <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">Thank you, <strong id="lead-success-name"></strong>. Your quote request has been saved securely.</p>
-                <button type="button" id="lead-another-btn" class="text-xs font-semibold text-blue-700 dark:text-blue-400 hover:underline">Send another enquiry</button>
+              <div id="lead-success-state" class="hidden text-center py-6 space-y-2.5">
+                <p class="font-index text-xs uppercase tracking-wider text-ok">Received</p>
+                <h4 class="font-editorial text-2xl text-ink">Enquiry logged</h4>
+                <p class="text-xs text-ink-2">Thank you, <strong id="lead-success-name" class="text-ink"></strong>. Your brief has been saved securely.</p>
+                <button type="button" id="lead-another-btn" class="text-xs text-ink underline underline-offset-4 pt-1">Send another</button>
               </div>
-
-              <div class="mt-4 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center gap-2 text-[11px] text-slate-400">
-                <svg class="w-3.5 h-3.5 text-emerald-500 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M2.166 4.999A11.954 11.954 0 0010 1.944 11.954 11.954 0 0017.834 5c.11.65.166 1.32.166 2.001 0 5.225-3.34 9.67-8 11.317C5.34 16.67 2 12.225 2 7c0-.682.057-1.35.166-2.001zm11.541 3.708a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
-                <span>Zero spam. Never sold to ad networks.</span>
-              </div>
+              <p class="mt-4 pt-4 border-t border-hairline text-[11px] text-ink-muted">Enquiries are never sold to third-party networks.</p>
             </div>
           </div>
         </div>
 
-        <!-- Similar Agencies -->
-        <div class="mt-14 pt-10 border-t border-slate-200 dark:border-slate-800">
-          <div class="flex items-center justify-between mb-6">
-            <h3 class="font-display font-bold text-xl text-slate-950 dark:text-white">More Agencies in <span id="similar-agencies-city-label">India</span></h3>
-            <button type="button" data-action="nav" data-view="directory" class="text-xs font-bold text-blue-700 dark:text-blue-400 hover:underline">Explore all →</button>
+        <div class="mt-14 pt-10 border-t border-hairline">
+          <div class="flex items-end justify-between mb-6">
+            <h3 class="font-editorial text-3xl text-ink">More in <em id="similar-agencies-city-label">India</em></h3>
+            <button type="button" data-action="nav" data-view="directory" class="btn-ghost px-4 py-1.5 text-xs">Full directory</button>
           </div>
           <div id="profile-similar-grid" class="grid grid-cols-1 md:grid-cols-3 gap-5"></div>
         </div>
@@ -726,81 +660,81 @@
 
 
     <!-- ========================================== -->
-    <!-- 4. LIST YOUR AGENCY VIEW                   -->
+    <!-- 4. LIST AGENCY VIEW                        -->
     <!-- ========================================== -->
     <section id="view-list-agency" class="page-view hidden">
-      <div class="bg-white dark:bg-slate-900/60 border-b border-slate-200 dark:border-slate-800 py-10">
-        <div class="max-w-3xl mx-auto px-4 sm:px-6 text-center">
-          <span class="px-3 py-1 rounded-full text-[11px] font-mono font-bold uppercase tracking-wider bg-blue-50 dark:bg-blue-950/60 text-blue-800 dark:text-blue-300 border border-blue-200 dark:border-blue-800/70">Agency Portal</span>
-          <h1 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-950 dark:text-white mt-3 tracking-tight">List Your Agency on SMMA India</h1>
-          <p class="text-sm text-slate-600 dark:text-slate-400 mt-2">Submit your details for editorial review. Listings go live once verified by our team.</p>
+      <div class="bg-surface border-b border-hairline pt-28 pb-10">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6">
+          <p class="font-index text-[10px] uppercase tracking-[0.14em] text-accent mb-2">Submissions</p>
+          <h1 class="font-editorial text-4xl sm:text-5xl text-ink leading-tight">List your <em>agency</em></h1>
+          <p class="text-sm text-ink-2 mt-2">Every submission is reviewed by our editorial team before appearing publicly in the index.</p>
         </div>
       </div>
 
       <div class="max-w-3xl mx-auto px-4 sm:px-6 py-10">
-        <div class="surface-card rounded-2xl p-6 sm:p-8">
+        <div class="sheet p-6 sm:p-8">
           <div id="list-agency-form-wrapper">
             <form id="list-agency-form" class="space-y-6">
               <input type="text" name="website_hp" tabindex="-1" autocomplete="off" class="hp-field" aria-hidden="true">
 
-              <div class="border-b border-slate-100 dark:border-slate-800 pb-6">
-                <h3 class="font-display font-bold text-base text-slate-950 dark:text-white mb-4">1. Agency Details</h3>
+              <div class="border-b border-hairline pb-6">
+                <h3 class="font-index text-[11px] uppercase tracking-[0.12em] text-ink-muted mb-4">01 · Agency details</h3>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div class="sm:col-span-2">
-                    <label for="reg-name" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Agency Name *</label>
-                    <input type="text" id="reg-name" required minlength="2" maxlength="140" placeholder="BlueWave Digital Media" class="w-full text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-3 text-slate-900 dark:text-white">
+                    <label for="reg-name" class="block text-xs font-medium text-ink-2 mb-1">Agency name *</label>
+                    <input type="text" id="reg-name" required minlength="2" maxlength="140" placeholder="BlueWave Digital Media" class="field w-full text-xs p-2.5">
                   </div>
                   <div class="sm:col-span-2">
-                    <label for="reg-tagline" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">One-line Tagline *</label>
-                    <input type="text" id="reg-tagline" required placeholder="Scaling D2C brands through high-converting Reels & Meta Ads" class="w-full text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-3 text-slate-900 dark:text-white">
+                    <label for="reg-tagline" class="block text-xs font-medium text-ink-2 mb-1">One-line positioning *</label>
+                    <input type="text" id="reg-tagline" required placeholder="Short-form video and paid social for Indian D2C brands" class="field w-full text-xs p-2.5">
                   </div>
                   <div>
-                    <label for="reg-state" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">State *</label>
-                    <select id="reg-state" required class="w-full text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-3 text-slate-900 dark:text-white"></select>
+                    <label for="reg-state" class="block text-xs font-medium text-ink-2 mb-1">State *</label>
+                    <select id="reg-state" required class="field w-full text-xs p-2.5"></select>
                   </div>
                   <div>
-                    <label for="reg-city" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">City *</label>
-                    <select id="reg-city" required class="w-full text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-3 text-slate-900 dark:text-white"></select>
+                    <label for="reg-city" class="block text-xs font-medium text-ink-2 mb-1">City *</label>
+                    <select id="reg-city" required class="field w-full text-xs p-2.5"></select>
                   </div>
                   <div class="sm:col-span-2">
-                    <label for="reg-address" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Office Address</label>
-                    <input type="text" id="reg-address" placeholder="402 Lotus Grand, Andheri West" class="w-full text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-3 text-slate-900 dark:text-white">
+                    <label for="reg-address" class="block text-xs font-medium text-ink-2 mb-1">Office address</label>
+                    <input type="text" id="reg-address" placeholder="Street, area, city" class="field w-full text-xs p-2.5">
                   </div>
                 </div>
               </div>
 
-              <div class="border-b border-slate-100 dark:border-slate-800 pb-6">
-                <h3 class="font-display font-bold text-base text-slate-950 dark:text-white mb-4">2. Online Presence & Contact</h3>
+              <div class="border-b border-hairline pb-6">
+                <h3 class="font-index text-[11px] uppercase tracking-[0.12em] text-ink-muted mb-4">02 · Presence & contact</h3>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label for="reg-website" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Website URL *</label>
-                    <input type="url" id="reg-website" required placeholder="https://agency.in" class="w-full text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-3 text-slate-900 dark:text-white">
+                    <label for="reg-website" class="block text-xs font-medium text-ink-2 mb-1">Website URL *</label>
+                    <input type="url" id="reg-website" required placeholder="https://agency.in" class="field w-full text-xs p-2.5">
                   </div>
                   <div>
-                    <label for="reg-instagram" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Instagram URL *</label>
-                    <input type="url" id="reg-instagram" required placeholder="https://instagram.com/agency" class="w-full text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-3 text-slate-900 dark:text-white">
+                    <label for="reg-instagram" class="block text-xs font-medium text-ink-2 mb-1">Instagram URL *</label>
+                    <input type="url" id="reg-instagram" required placeholder="https://instagram.com/agency" class="field w-full text-xs p-2.5">
                   </div>
                   <div>
-                    <label for="reg-whatsapp" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">WhatsApp Business Number *</label>
-                    <input type="tel" id="reg-whatsapp" required placeholder="919876543210" class="w-full text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-3 text-slate-900 dark:text-white">
+                    <label for="reg-whatsapp" class="block text-xs font-medium text-ink-2 mb-1">WhatsApp number *</label>
+                    <input type="tel" id="reg-whatsapp" required placeholder="919876543210" class="field w-full text-xs p-2.5">
                   </div>
                   <div>
-                    <label for="reg-email" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Business Email *</label>
-                    <input type="email" id="reg-email" required placeholder="hello@agency.in" class="w-full text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-3 text-slate-900 dark:text-white">
+                    <label for="reg-email" class="block text-xs font-medium text-ink-2 mb-1">Business email *</label>
+                    <input type="email" id="reg-email" required placeholder="hello@agency.in" class="field w-full text-xs p-2.5">
                   </div>
                 </div>
               </div>
 
-              <div class="border-b border-slate-100 dark:border-slate-800 pb-6">
-                <h3 class="font-display font-bold text-base text-slate-950 dark:text-white mb-4">3. Pricing & Team</h3>
+              <div class="border-b border-hairline pb-6">
+                <h3 class="font-index text-[11px] uppercase tracking-[0.12em] text-ink-muted mb-4">03 · Pricing & team</h3>
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                   <div>
-                    <label for="reg-price-min" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Starting Price (₹/mo) *</label>
-                    <input type="number" id="reg-price-min" required min="5000" placeholder="25000" class="w-full text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-3 text-slate-900 dark:text-white">
+                    <label for="reg-price-min" class="block text-xs font-medium text-ink-2 mb-1">Starting retainer (₹/mo) *</label>
+                    <input type="number" id="reg-price-min" required min="5000" placeholder="25000" class="field w-full text-xs p-2.5">
                   </div>
                   <div>
-                    <label for="reg-team-size" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Team Size</label>
-                    <select id="reg-team-size" class="w-full text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-3 text-slate-900 dark:text-white">
+                    <label for="reg-team-size" class="block text-xs font-medium text-ink-2 mb-1">Team size</label>
+                    <select id="reg-team-size" class="field w-full text-xs p-2.5">
                       <option value="1-5 employees">1–5 employees</option>
                       <option value="5-15 employees" selected>5–15 employees</option>
                       <option value="15-50 employees">15–50 employees</option>
@@ -808,46 +742,40 @@
                     </select>
                   </div>
                   <div>
-                    <label for="reg-founded" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Founded Year</label>
-                    <input type="number" id="reg-founded" min="1995" max="2030" value="2022" class="w-full text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-3 text-slate-900 dark:text-white">
+                    <label for="reg-founded" class="block text-xs font-medium text-ink-2 mb-1">Founded year</label>
+                    <input type="number" id="reg-founded" min="1995" max="2030" value="2022" class="field w-full text-xs p-2.5">
                   </div>
                 </div>
               </div>
 
-              <div class="border-b border-slate-100 dark:border-slate-800 pb-6">
-                <h3 class="font-display font-bold text-base text-slate-950 dark:text-white mb-2">4. Services Offered</h3>
-                <div id="reg-services-container" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5"></div>
+              <div class="border-b border-hairline pb-6">
+                <h3 class="font-index text-[11px] uppercase tracking-[0.12em] text-ink-muted mb-3">04 · Capabilities</h3>
+                <div id="reg-services-container" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2"></div>
               </div>
 
-              <div class="border-b border-slate-100 dark:border-slate-800 pb-6">
-                <h3 class="font-display font-bold text-base text-slate-950 dark:text-white mb-2">5. Industries Specialized In</h3>
-                <div id="reg-industries-container" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5"></div>
+              <div class="border-b border-hairline pb-6">
+                <h3 class="font-index text-[11px] uppercase tracking-[0.12em] text-ink-muted mb-3">05 · Industries</h3>
+                <div id="reg-industries-container" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2"></div>
               </div>
 
               <div>
-                <label for="reg-description" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Full Description & Case Studies *</label>
-                <textarea id="reg-description" rows="5" required placeholder="Share your agency story, notable clients, results achieved, and what sets your team apart..."
-                          class="w-full text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-3 text-slate-900 dark:text-white"></textarea>
+                <label for="reg-description" class="block text-xs font-medium text-ink-2 mb-1">Agency overview & work *</label>
+                <textarea id="reg-description" rows="5" required placeholder="Describe your background, client categories, and representative work..." class="field w-full text-xs p-2.5"></textarea>
               </div>
 
-              <div class="bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/60 rounded-xl p-4 text-xs text-amber-900 dark:text-amber-300 flex items-start gap-2.5">
-                <svg class="w-4 h-4 shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"/></svg>
-                <span>Every submission is saved as a draft and reviewed by our team before publishing to keep directory quality high.</span>
-              </div>
+              <p class="text-xs text-ink-2 bg-subtle border border-hairline rounded-xl p-3.5">
+                Listings enter our queue as drafts and are published only after verification.
+              </p>
 
-              <button type="submit" class="w-full py-3.5 bg-gradient-to-r from-blue-900 to-blue-600 hover:from-blue-800 hover:to-blue-500 text-white font-bold text-sm rounded-xl shadow-md transition flex items-center justify-center gap-2">
-                Submit Agency for Review
-              </button>
+              <button type="submit" class="btn-accent w-full py-3 text-sm flex items-center justify-center gap-2">Submit for review</button>
             </form>
           </div>
 
-          <div id="list-agency-success" class="hidden py-10 text-center space-y-4">
-            <div class="w-16 h-16 rounded-2xl bg-emerald-100 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mx-auto text-3xl font-bold">✓</div>
-            <h2 class="font-display font-extrabold text-2xl text-slate-950 dark:text-white">Submission Received!</h2>
-            <p class="text-sm text-slate-600 dark:text-slate-300 max-w-md mx-auto">
-              <strong id="list-success-agency-name"></strong> has been submitted for editorial review. Once approved, it will appear in its city listing.
-            </p>
-            <button type="button" data-action="nav" data-view="home" class="px-5 py-2.5 bg-slate-900 dark:bg-blue-600 text-white text-xs font-semibold rounded-xl">Back to Home</button>
+          <div id="list-agency-success" class="hidden py-10 text-center space-y-3">
+            <p class="font-index text-xs uppercase tracking-wider text-ok">Submitted</p>
+            <h2 class="font-editorial text-3xl text-ink">In the review queue</h2>
+            <p class="text-sm text-ink-2 max-w-md mx-auto"><strong id="list-success-agency-name" class="text-ink"></strong> has been received. It will go live once reviewed.</p>
+            <button type="button" data-action="nav" data-view="home" class="btn-ink px-5 py-2.5 text-xs mt-2">Return home</button>
           </div>
         </div>
       </div>
@@ -858,33 +786,33 @@
     <!-- 5. COMPARE VIEW                            -->
     <!-- ========================================== -->
     <section id="view-compare" class="page-view hidden">
-      <div class="bg-white dark:bg-slate-900/60 border-b border-slate-200 dark:border-slate-800 py-8">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div class="bg-surface border-b border-hairline pt-28 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
-            <h1 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-950 dark:text-white tracking-tight">Compare Agencies Side-by-Side</h1>
-            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1">Evaluate score, rating, starting retainer, team size, and capabilities across up to 3 agencies.</p>
+            <p class="font-index text-[10px] uppercase tracking-[0.14em] text-ink-muted mb-2">Matrix</p>
+            <h1 class="font-editorial text-4xl sm:text-5xl text-ink leading-tight">Compare <em>side by side</em></h1>
+            <p class="text-sm text-ink-2 mt-1.5">Up to three agencies across score, listed rating, retainer, and capabilities.</p>
           </div>
-          <button type="button" id="compare-clear-btn" class="text-xs font-semibold text-rose-600 dark:text-rose-400 hover:underline self-start sm:self-auto">Clear all</button>
+          <button type="button" id="compare-clear-btn" class="btn-ghost px-4 py-1.5 text-xs self-start sm:self-auto">Clear all</button>
         </div>
       </div>
 
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-        <div class="surface-card p-4 rounded-2xl mb-6 flex flex-wrap items-center gap-3">
-          <label for="compare-add-select" class="text-xs font-bold text-slate-700 dark:text-slate-300">Add Agency:</label>
-          <select id="compare-add-select" class="flex-1 min-w-[200px] text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-2.5 text-slate-900 dark:text-white"></select>
-          <button type="button" id="compare-add-btn" class="px-4 py-2.5 bg-slate-900 dark:bg-blue-600 hover:bg-blue-800 text-white text-xs font-bold rounded-xl transition">Add to Compare</button>
-          <span class="text-xs font-mono text-slate-400 ml-auto">Max 3 agencies</span>
+        <div class="sheet p-3.5 mb-6 flex flex-wrap items-center gap-3">
+          <label for="compare-add-select" class="font-index text-[10px] uppercase tracking-[0.12em] text-ink-muted pl-2">Add agency</label>
+          <select id="compare-add-select" class="field rounded-full flex-1 min-w-[200px] text-xs px-4 py-2"></select>
+          <button type="button" id="compare-add-btn" class="btn-ink px-5 py-2 text-xs">Add</button>
+          <span class="font-index text-[11px] text-ink-muted ml-auto pr-2">Max 3</span>
         </div>
 
-        <div id="compare-table-wrapper" class="surface-card rounded-2xl overflow-x-auto"></div>
+        <div id="compare-table-wrapper" class="sheet overflow-x-auto"></div>
 
-        <div id="compare-empty-state" class="hidden surface-card p-12 text-center rounded-2xl space-y-4">
-          <div class="w-14 h-14 bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 rounded-2xl flex items-center justify-center mx-auto text-2xl">⇄</div>
-          <h3 class="font-display font-bold text-lg text-slate-950 dark:text-white">No agencies selected yet</h3>
-          <p class="text-xs text-slate-500 dark:text-slate-400 max-w-sm mx-auto">Add agencies from the dropdown above, click <strong>+ Compare</strong> on any listing card, or load the top 3 right now.</p>
-          <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
-            <button type="button" id="compare-quick-fill" class="px-4 py-2.5 bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold rounded-xl transition">Compare Top 3 in India</button>
-            <button type="button" data-action="nav" data-view="directory" class="px-4 py-2.5 bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 text-xs font-semibold rounded-xl transition">Browse Directory</button>
+        <div id="compare-empty-state" class="hidden sheet p-12 text-center space-y-4">
+          <h3 class="font-editorial text-3xl text-ink">Nothing queued yet</h3>
+          <p class="text-xs text-ink-2 max-w-sm mx-auto">Add agencies from the dropdown above, click Compare on any listing, or load the current top three.</p>
+          <div class="flex flex-wrap items-center justify-center gap-2.5 pt-1">
+            <button type="button" id="compare-quick-fill" class="btn-accent px-5 py-2 text-xs">Load top 3</button>
+            <button type="button" data-action="nav" data-view="directory" class="btn-ghost px-5 py-2 text-xs">Browse directory</button>
           </div>
         </div>
       </div>
@@ -892,227 +820,232 @@
 
 
     <!-- ========================================== -->
-    <!-- 6. ABOUT, CONTACT, PRIVACY, TERMS          -->
+    <!-- 6. METHODOLOGY, CONTACT, PRIVACY, TERMS    -->
     <!-- ========================================== -->
     <section id="view-about" class="page-view hidden">
-      <div class="max-w-4xl mx-auto px-4 sm:px-6 py-12 space-y-8">
-        <div class="surface-card p-8 sm:p-10 rounded-3xl space-y-5">
-          <span class="inline-block text-[11px] font-mono font-bold tracking-wider text-blue-700 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/60 px-3 py-1 rounded-full uppercase">About SMMA India</span>
-          <h1 class="font-display font-extrabold text-3xl text-slate-950 dark:text-white tracking-tight">Built to make agency-hunting honest again</h1>
-          <p class="text-slate-600 dark:text-slate-300 leading-relaxed text-sm">
-            <strong>SMMA India</strong> is a city-wise directory of social media marketing agencies built for Indian business owners, D2C brands, clinics, restaurants, and startups who want a reliable growth partner without spending weeks guessing.
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 pt-28 pb-16 space-y-10">
+        <div>
+          <p class="font-index text-[10px] uppercase tracking-[0.14em] text-accent mb-2">About & methodology</p>
+          <h1 class="font-editorial text-4xl sm:text-5xl text-ink leading-[1.06]">Built to make agency hiring <em>transparent</em>.</h1>
+          <p class="text-[15px] text-ink-2 leading-relaxed mt-5 max-w-2xl">
+            SMMA India is an independent city-wise directory of social media marketing agencies for Indian brands, clinics, restaurants, and founders. Organic rankings follow one published rubric; featured placements are always separated and labelled.
           </p>
-          <ul class="text-slate-600 dark:text-slate-300 text-sm space-y-2 list-disc pl-5">
-            <li><strong>Transparent ranking:</strong> every agency is scored out of 100 using the published weights below.</li>
-            <li><strong>Clear labelling:</strong> Featured placements are always separated from organic rankings.</li>
-            <li><strong>Zero middleman fees:</strong> browse, shortlist, compare, and request quotes directly for free.</li>
-          </ul>
         </div>
 
-        <div class="surface-card p-8 sm:p-10 rounded-3xl">
-          <h2 class="font-display font-extrabold text-xl text-slate-950 dark:text-white mb-1">100-Point Ranking Methodology</h2>
-          <p class="text-xs text-slate-500 dark:text-slate-400 mb-6">Every organic score on SMMA India is computed dynamically using these exact weights.</p>
-          <div id="about-methodology-bars" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+        <div class="sheet p-6 sm:p-8">
+          <div class="flex items-baseline justify-between mb-4">
+            <h2 class="font-index text-[11px] uppercase tracking-[0.12em] text-ink-muted">100-point rubric</h2>
+            <span class="font-index text-xs text-ink-muted">Total = 100 pts</span>
+          </div>
+          <div id="about-methodology-bars"></div>
         </div>
       </div>
     </section>
 
     <section id="view-contact" class="page-view hidden">
-      <div class="max-w-3xl mx-auto px-4 sm:px-6 py-12">
-        <div class="surface-card p-8 sm:p-10 rounded-3xl space-y-6">
-          <div>
-            <span class="inline-block text-[11px] font-mono font-bold tracking-wider text-blue-700 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/60 px-3 py-1 rounded-full uppercase">Get in Touch</span>
-            <h1 class="font-display font-extrabold text-3xl text-slate-950 dark:text-white mt-3">Contact SMMA India</h1>
-            <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">Questions about verification, listing updates, partnerships, or data requests? Send us a message directly.</p>
-          </div>
+      <div class="max-w-2xl mx-auto px-4 sm:px-6 pt-28 pb-16 space-y-6">
+        <div>
+          <p class="font-index text-[10px] uppercase tracking-[0.14em] text-ink-muted mb-2">Contact</p>
+          <h1 class="font-editorial text-4xl sm:text-5xl text-ink leading-tight">Get in touch</h1>
+          <p class="text-sm text-ink-2 mt-2">Questions about verification, corrections, partnerships, or data requests.</p>
+        </div>
 
+        <div class="sheet p-6 sm:p-8 space-y-5">
           <form id="contact-form" class="space-y-4">
             <input type="text" name="website_hp" tabindex="-1" autocomplete="off" class="hp-field" aria-hidden="true">
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label for="contact-name" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Your Name *</label>
-                <input type="text" id="contact-name" required minlength="2" maxlength="120" placeholder="Your name" class="w-full text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-3 text-slate-900 dark:text-white">
+                <label for="contact-name" class="block text-xs font-medium text-ink-2 mb-1">Name *</label>
+                <input type="text" id="contact-name" required minlength="2" maxlength="120" placeholder="Your name" class="field w-full text-xs p-2.5">
               </div>
               <div>
-                <label for="contact-email" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Email Address *</label>
-                <input type="email" id="contact-email" required placeholder="you@company.com" class="w-full text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-3 text-slate-900 dark:text-white">
+                <label for="contact-email" class="block text-xs font-medium text-ink-2 mb-1">Email *</label>
+                <input type="email" id="contact-email" required placeholder="you@company.com" class="field w-full text-xs p-2.5">
               </div>
             </div>
             <div>
-              <label for="contact-subject" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Topic</label>
-              <select id="contact-subject" class="w-full text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-3 text-slate-900 dark:text-white">
-                <option value="Agency Verification">Agency Verification</option>
-                <option value="Update or Remove Listing">Update or Remove Listing</option>
-                <option value="Featured Placement & Partnerships">Featured Placement & Partnerships</option>
-                <option value="Privacy / DPDP Request">Privacy / DPDP Request</option>
-                <option value="General Inquiry">General Inquiry</option>
+              <label for="contact-subject" class="block text-xs font-medium text-ink-2 mb-1">Topic</label>
+              <select id="contact-subject" class="field w-full text-xs p-2.5">
+                <option value="Agency Verification">Agency verification</option>
+                <option value="Update or Remove Listing">Update or remove listing</option>
+                <option value="Featured Placement & Partnerships">Partnerships</option>
+                <option value="Privacy / DPDP Request">Privacy / DPDP request</option>
+                <option value="General Inquiry">General inquiry</option>
               </select>
             </div>
             <div>
-              <label for="contact-message" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Message *</label>
-              <textarea id="contact-message" rows="4" required minlength="10" maxlength="3000" placeholder="How can we help?" class="w-full text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-3 text-slate-900 dark:text-white"></textarea>
+              <label for="contact-message" class="block text-xs font-medium text-ink-2 mb-1">Message *</label>
+              <textarea id="contact-message" rows="4" required minlength="10" maxlength="3000" placeholder="Write your message..." class="field w-full text-xs p-2.5"></textarea>
             </div>
-            <button type="submit" class="px-6 py-3 bg-gradient-to-r from-blue-900 to-blue-600 hover:from-blue-800 hover:to-blue-500 text-white text-xs font-bold rounded-xl shadow-md transition inline-flex items-center gap-2">
-              Send Message
-            </button>
+            <button type="submit" class="btn-accent px-6 py-2.5 text-xs">Send message</button>
           </form>
 
-          <div id="contact-success-banner" class="hidden p-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/60 text-xs text-emerald-800 dark:text-emerald-300 font-medium">
-            ✓ Your message has been delivered to our inbox. We typically reply within 1–2 business days.
+          <div id="contact-success-banner" class="hidden p-3.5 rounded-xl bg-[var(--ok-soft)] text-ok text-xs font-medium">
+            Your message has been delivered. We reply within 1–2 business days.
           </div>
 
-          <div class="pt-5 border-t border-slate-100 dark:border-slate-800 flex flex-wrap gap-6 text-xs text-slate-500 dark:text-slate-400">
-            <div><strong class="text-slate-900 dark:text-white">Email:</strong> <span class="font-mono text-blue-700 dark:text-blue-400">support@smmaindia.in</span></div>
-            <div><strong class="text-slate-900 dark:text-white">HQ:</strong> Mumbai, Maharashtra, India</div>
+          <div class="pt-4 border-t border-hairline flex flex-wrap gap-6 text-xs text-ink-2">
+            <div><span class="font-index text-[10px] uppercase tracking-wider text-ink-muted block">Email</span><span class="font-index text-ink">support@smmaindia.in</span></div>
+            <div><span class="font-index text-[10px] uppercase tracking-wider text-ink-muted block">Office</span>Mumbai, Maharashtra</div>
           </div>
         </div>
       </div>
     </section>
 
     <section id="view-privacy" class="page-view hidden">
-      <div class="max-w-4xl mx-auto px-4 sm:px-6 py-12">
-        <div class="surface-card p-8 sm:p-10 rounded-3xl space-y-5 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-          <div>
-            <h1 class="font-display font-extrabold text-2xl text-slate-950 dark:text-white mb-1">Privacy Policy</h1>
-            <p class="text-xs font-mono text-slate-400">Last updated: December 2026</p>
-          </div>
-          <p>This Privacy Policy explains how SMMA India collects, uses, and protects information when you browse listings, request quotes, submit reviews, contact us, or list your agency on the Platform.</p>
-          <h3 class="font-bold text-slate-950 dark:text-white pt-1">1. Information we collect</h3>
-          <ul class="list-disc pl-5 space-y-1.5">
-            <li><strong>Enquiries & Contact messages:</strong> name, phone/WhatsApp, email, business type, budget, and project details submitted voluntarily.</li>
-            <li><strong>Reviews:</strong> reviewer name, email (kept private and never exposed publicly), rating, and feedback.</li>
-            <li><strong>Agency listings:</strong> business contact, location, pricing, and service details submitted for publication after editorial review.</li>
-            <li><strong>Local preferences:</strong> theme mode, saved shortlist, and comparison selections stored only inside your browser via <code>localStorage</code>.</li>
-          </ul>
-          <h3 class="font-bold text-slate-950 dark:text-white pt-1">2. Security & Your Rights (DPDP Act, 2023)</h3>
-          <p>Data is hosted on Supabase (Mumbai <code>ap-south-1</code> region) with Row Level Security enabled. Public reads never expose reviewer emails or contact form submissions. To request access, correction, or deletion of your data, reach out via our <a href="#contact" data-action="nav" data-view="contact" class="text-blue-700 dark:text-blue-400 font-semibold hover:underline">Contact page</a> or email <span class="font-mono">support@smmaindia.in</span>.</p>
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 pt-28 pb-16 space-y-5 text-sm text-ink-2 leading-relaxed">
+        <div>
+          <p class="font-index text-[10px] uppercase tracking-[0.14em] text-ink-muted mb-2">Legal</p>
+          <h1 class="font-editorial text-4xl text-ink">Privacy Policy</h1>
+          <p class="font-index text-[11px] text-ink-muted mt-1">Updated December 2026</p>
+        </div>
+        <div class="sheet p-6 sm:p-8 space-y-4">
+          <p>SMMA India collects only the details submitted voluntarily through quote enquiries, agency submissions, reviews, and the contact form. Theme, shortlist, and comparison selections stay local inside your browser via <code>localStorage</code>.</p>
+          <p>Data is hosted on Supabase (Mumbai <code>ap-south-1</code>) with Row Level Security enabled. Reviewer emails and contact messages are restricted from public reads. Under India’s Digital Personal Data Protection Act, 2023, email <span class="font-index text-ink">support@smmaindia.in</span> for access, correction, or deletion requests.</p>
         </div>
       </div>
     </section>
 
     <section id="view-terms" class="page-view hidden">
-      <div class="max-w-4xl mx-auto px-4 sm:px-6 py-12">
-        <div class="surface-card p-8 sm:p-10 rounded-3xl space-y-5 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-          <div>
-            <h1 class="font-display font-extrabold text-2xl text-slate-950 dark:text-white mb-1">Terms of Service</h1>
-            <p class="text-xs font-mono text-slate-400">Last updated: December 2026</p>
-          </div>
-          <p>SMMA India is an independent directory listing social media marketing agencies across Indian cities. We are not a marketing agency and are not a party to any agreement between a brand and a listed agency.</p>
-          <ul class="list-disc pl-5 space-y-1.5">
-            <li>Organic rankings follow our published 100-point methodology and are for informational purposes.</li>
-            <li>Featured or sponsored placements are always labelled and never alter organic rank scores.</li>
-            <li>Reviews must reflect genuine experiences and pass moderation before appearing publicly.</li>
-            <li>Users agree not to submit fraudulent listings, spam, or scrape rankings for competing services.</li>
-          </ul>
-          <p>These Terms are governed by the laws of India, under the jurisdiction of the courts of Mumbai, Maharashtra.</p>
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 pt-28 pb-16 space-y-5 text-sm text-ink-2 leading-relaxed">
+        <div>
+          <p class="font-index text-[10px] uppercase tracking-[0.14em] text-ink-muted mb-2">Legal</p>
+          <h1 class="font-editorial text-4xl text-ink">Terms of Service</h1>
+          <p class="font-index text-[11px] text-ink-muted mt-1">Updated December 2026</p>
+        </div>
+        <div class="sheet p-6 sm:p-8 space-y-4">
+          <p>SMMA India is an independent directory of social media marketing agencies in India. We are not a party to any contract between a brand and a listed agency.</p>
+          <p>Organic rankings follow our published 100-point rubric for informational purposes. Featured placements are clearly labelled and do not alter organic scores. Governed by the laws of India, under the jurisdiction of the courts of Mumbai, Maharashtra.</p>
         </div>
       </div>
     </section>
-
   </main>
 
-  <!-- MOBILE FILTER DRAWER (pinned header & footer, scrollable body) -->
-  <div id="mobile-filter-drawer" class="modal-shell drawer-shell fixed inset-0 z-50 lg:hidden bg-slate-950/60 backdrop-blur-sm flex justify-end" role="dialog" aria-modal="true" aria-label="Filters">
-    <div class="drawer-panel w-full max-w-sm bg-white dark:bg-slate-900 h-[100dvh] flex flex-col shadow-2xl">
-      <div class="px-6 py-4 flex items-center justify-between border-b border-slate-100 dark:border-slate-800 shrink-0">
-        <h3 class="font-display font-bold text-lg text-slate-950 dark:text-white">Filters</h3>
-        <button type="button" id="mobile-filter-close" class="p-2 rounded-lg text-slate-400 hover:text-slate-900 dark:hover:text-white" aria-label="Close filters">✕</button>
+  <!-- MOBILE FILTER DRAWER -->
+  <div id="mobile-filter-drawer" class="modal-shell drawer-shell fixed inset-0 z-50 lg:hidden bg-black/50 backdrop-blur-[2px] flex justify-end" role="dialog" aria-modal="true" aria-label="Filters">
+    <div class="drawer-panel w-full max-w-sm bg-surface h-[100dvh] flex flex-col border-l border-hairline">
+      <div class="px-5 py-4 flex items-center justify-between border-b border-hairline shrink-0">
+        <h3 class="font-index text-xs uppercase tracking-[0.12em] font-medium text-ink">Filters</h3>
+        <button type="button" id="mobile-filter-close" class="p-1 text-ink-muted hover:text-ink" aria-label="Close filters">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
       </div>
-      <div id="mobile-filter-scroll" class="flex-1 overflow-y-auto px-6 py-5">
+      <div id="mobile-filter-scroll" class="flex-1 overflow-y-auto px-5 py-5">
         <div id="mobile-filter-mount"></div>
       </div>
-      <div class="px-6 py-4 border-t border-slate-100 dark:border-slate-800 flex gap-3 shrink-0 bg-white dark:bg-slate-900">
-        <button type="button" data-action="reset-filters" class="flex-1 py-3 text-xs font-bold text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 rounded-xl">Reset</button>
-        <button type="button" id="mobile-filter-apply" class="flex-1 py-3 text-xs font-bold text-white bg-blue-700 hover:bg-blue-600 rounded-xl">Show Results</button>
+      <div class="px-5 py-4 border-t border-hairline flex gap-2.5 shrink-0 bg-surface">
+        <button type="button" data-action="reset-filters" class="btn-ghost flex-1 py-2.5 text-xs">Reset</button>
+        <button type="button" id="mobile-filter-apply" class="btn-ink flex-1 py-2.5 text-xs">Apply</button>
       </div>
     </div>
   </div>
 
   <!-- REVIEW MODAL -->
-  <div id="review-modal" class="modal-shell fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="Write a Review">
-    <div class="modal-panel bg-white dark:bg-slate-900 max-w-md w-full rounded-2xl p-6 shadow-2xl border border-slate-200 dark:border-slate-700">
-      <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800 mb-4">
-        <h3 class="font-display font-bold text-base text-slate-950 dark:text-white">Write a Client Review</h3>
-        <button type="button" id="review-modal-close" class="p-1 text-slate-400 hover:text-slate-900 dark:hover:text-white" aria-label="Close modal">✕</button>
+  <div id="review-modal" class="modal-shell fixed inset-0 z-50 bg-black/50 backdrop-blur-[2px] flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="Write a review">
+    <div class="modal-panel bg-surface max-w-md w-full rounded-2xl border border-hairline p-6 shadow-2xl">
+      <div class="flex items-center justify-between pb-3 border-b border-hairline mb-4">
+        <h3 class="font-editorial text-2xl text-ink">Write a review</h3>
+        <button type="button" id="review-modal-close" class="p-1 text-ink-muted hover:text-ink" aria-label="Close">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
       </div>
 
       <form id="review-form" class="space-y-3.5">
         <input type="text" name="website_hp" tabindex="-1" autocomplete="off" class="hp-field" aria-hidden="true">
         <div>
-          <label for="rev-name" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Your Name *</label>
-          <input type="text" id="rev-name" required minlength="2" maxlength="100" placeholder="Ananya Roy" class="w-full text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-2.5 text-slate-900 dark:text-white">
+          <label for="rev-name" class="block text-xs font-medium text-ink-2 mb-1">Name *</label>
+          <input type="text" id="rev-name" required minlength="2" maxlength="100" placeholder="Ananya Roy" class="field w-full text-xs p-2.5">
         </div>
         <div>
-          <label for="rev-email" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Work Email * <span class="font-normal text-slate-400">(never shown publicly)</span></label>
-          <input type="email" id="rev-email" required placeholder="ananya@brand.com" class="w-full text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-2.5 text-slate-900 dark:text-white">
+          <label for="rev-email" class="block text-xs font-medium text-ink-2 mb-1">Work email * <span class="text-ink-muted font-normal">(kept private)</span></label>
+          <input type="email" id="rev-email" required placeholder="ananya@brand.com" class="field w-full text-xs p-2.5">
         </div>
         <div>
-          <span class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Rating *</span>
+          <span class="block text-xs font-medium text-ink-2 mb-1.5">Rating *</span>
           <input type="hidden" id="rev-rating" value="5">
           <div class="flex items-center gap-1" role="radiogroup" aria-label="Star rating">
-            <button type="button" data-star="1" role="radio" class="star-picker-btn text-2xl text-amber-400" aria-label="1 star">★</button>
-            <button type="button" data-star="2" role="radio" class="star-picker-btn text-2xl text-amber-400" aria-label="2 stars">★</button>
-            <button type="button" data-star="3" role="radio" class="star-picker-btn text-2xl text-amber-400" aria-label="3 stars">★</button>
-            <button type="button" data-star="4" role="radio" class="star-picker-btn text-2xl text-amber-400" aria-label="4 stars">★</button>
-            <button type="button" data-star="5" role="radio" class="star-picker-btn text-2xl text-amber-400" aria-label="5 stars">★</button>
-            <span id="rev-rating-label" class="ml-2 text-xs font-semibold text-slate-600 dark:text-slate-300">5/5 — Outstanding!</span>
+            <button type="button" data-star="1" role="radio" class="star-picker-btn p-1 text-star" aria-label="1 star"></button>
+            <button type="button" data-star="2" role="radio" class="star-picker-btn p-1 text-star" aria-label="2 stars"></button>
+            <button type="button" data-star="3" role="radio" class="star-picker-btn p-1 text-star" aria-label="3 stars"></button>
+            <button type="button" data-star="4" role="radio" class="star-picker-btn p-1 text-star" aria-label="4 stars"></button>
+            <button type="button" data-star="5" role="radio" class="star-picker-btn p-1 text-star" aria-label="5 stars"></button>
+            <span id="rev-rating-label" class="ml-2 font-index text-[11px] text-ink-2">5/5 · Excellent</span>
           </div>
         </div>
         <div>
-          <label for="rev-comment" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Your Experience *</label>
-          <textarea id="rev-comment" rows="3" required minlength="10" maxlength="2000" placeholder="Share communication quality, creative output, ROI, and timeliness..." class="w-full text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-2.5 text-slate-900 dark:text-white"></textarea>
+          <label for="rev-comment" class="block text-xs font-medium text-ink-2 mb-1">Review *</label>
+          <textarea id="rev-comment" rows="3" required minlength="10" maxlength="2000" placeholder="Communication, execution, deliverables, results..." class="field w-full text-xs p-2.5"></textarea>
         </div>
-        <button type="submit" class="w-full py-2.5 bg-slate-900 dark:bg-blue-600 hover:bg-blue-800 text-white font-bold text-xs rounded-xl transition">Submit Review for Moderation</button>
+        <button type="submit" class="btn-accent w-full py-2.5 text-xs">Submit for moderation</button>
       </form>
     </div>
   </div>
 
-  <!-- FOOTER -->
-  <footer class="bg-slate-950 text-slate-400 text-xs border-t border-slate-800/80 mt-auto">
+  <!-- Back-to-top capsule -->
+  <button type="button" id="back-to-top" aria-label="Scroll to top"
+          class="fixed bottom-5 right-5 z-30 btn-ghost w-10 h-10 inline-flex items-center justify-center shadow-md">
+    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+  </button>
+
+  <!-- COMMAND PALETTE (⌘K) -->
+  <div id="cmd-modal" class="modal-shell fixed inset-0 z-50 bg-black/55 backdrop-blur-sm flex items-start justify-center pt-[12vh] p-4" role="dialog" aria-modal="true" aria-label="Quick search and navigation">
+    <div class="modal-panel bg-surface w-full max-w-lg rounded-2xl border border-hairline shadow-2xl overflow-hidden">
+      <div class="flex items-center gap-2.5 px-4 py-3.5 border-b border-hairline">
+        <svg class="w-4 h-4 text-ink-muted shrink-0" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input id="cmd-input" type="search" autocomplete="off" placeholder="Jump to an agency, city, capability, or page..."
+               class="flex-1 bg-transparent text-sm text-ink placeholder:text-ink-muted focus:outline-none">
+        <kbd class="font-index text-[10px] px-2 py-0.5 rounded-full bg-subtle border border-hairline text-ink-muted">ESC</kbd>
+      </div>
+      <div id="cmd-results" class="max-h-80 overflow-y-auto p-1.5"></div>
+      <div class="px-4 py-2 border-t border-hairline bg-subtle flex items-center justify-between font-index text-[10px] text-ink-muted">
+        <span>↑↓ navigate · ↵ open</span>
+        <span>SMMA India Index</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER (Twilight Indigo matching the skyline sky) -->
+  <footer class="bg-[#071934] text-[#b6c5dc] text-xs mt-auto border-t border-white/10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
       <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 mb-10">
         <div class="space-y-3">
-          <div class="flex items-center gap-2.5">
-            <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-blue-600 to-cyan-500 flex items-center justify-center text-white font-display font-extrabold text-sm">S</div>
-            <span class="font-display font-extrabold text-base text-white tracking-tight">SMMA <span class="text-blue-400">India</span></span>
+          <div class="flex items-center gap-2">
+            <span class="w-7 h-7 rounded-full bg-[#fffdf8] text-[#071934] font-editorial text-lg leading-none flex items-center justify-center">S</span>
+            <span class="text-sm font-semibold text-[#fffdf8] tracking-tight">SMMA India</span>
           </div>
-          <p class="leading-relaxed text-slate-400">Find the best social media marketing agency in your city. Transparent scoring, real comparison, direct quotes.</p>
+          <p class="leading-relaxed max-w-xs text-[#9cb0ce]">Independent city-wise index of social media marketing agencies across India.</p>
         </div>
-
         <div>
-          <h4 class="text-white font-mono font-bold uppercase tracking-wider text-[10px] mb-3">Launch Cities</h4>
+          <h4 class="font-index text-[10px] uppercase tracking-[0.14em] text-[#fffdf8] mb-3">Cities</h4>
           <ul id="footer-cities-list" class="space-y-1.5"></ul>
         </div>
-
         <div>
-          <h4 class="text-white font-mono font-bold uppercase tracking-wider text-[10px] mb-3">Tools</h4>
+          <h4 class="font-index text-[10px] uppercase tracking-[0.14em] text-[#fffdf8] mb-3">Index</h4>
           <ul class="space-y-1.5">
-            <li><a href="#directory" data-action="nav" data-view="directory" class="hover:text-white transition">Browse All Agencies</a></li>
-            <li><a href="#compare" data-action="nav" data-view="compare" class="hover:text-white transition">Compare Matrix</a></li>
-            <li><a href="#saved" data-action="goto-saved" class="hover:text-white transition">Saved Shortlist</a></li>
-            <li><a href="#list-agency" data-action="nav" data-view="list-agency" class="hover:text-white transition">List Your Agency</a></li>
+            <li><a href="#directory" data-action="nav" data-view="directory" class="hover:text-white transition">Full directory</a></li>
+            <li><a href="#compare" data-action="nav" data-view="compare" class="hover:text-white transition">Compare matrix</a></li>
+            <li><a href="#saved" data-action="goto-saved" class="hover:text-white transition">Saved shortlist</a></li>
+            <li><a href="#list-agency" data-action="nav" data-view="list-agency" class="hover:text-white transition">List agency</a></li>
           </ul>
         </div>
-
         <div>
-          <h4 class="text-white font-mono font-bold uppercase tracking-wider text-[10px] mb-3">Company</h4>
+          <h4 class="font-index text-[10px] uppercase tracking-[0.14em] text-[#fffdf8] mb-3">Information</h4>
           <ul class="space-y-1.5">
-            <li><a href="#about" data-action="nav" data-view="about" class="hover:text-white transition">About & Scoring</a></li>
-            <li><a href="#contact" data-action="nav" data-view="contact" class="hover:text-white transition">Contact Us</a></li>
-            <li><a href="#privacy" data-action="nav" data-view="privacy" class="hover:text-white transition">Privacy Policy</a></li>
-            <li><a href="#terms" data-action="nav" data-view="terms" class="hover:text-white transition">Terms of Service</a></li>
+            <li><a href="#about" data-action="nav" data-view="about" class="hover:text-white transition">Methodology</a></li>
+            <li><a href="#contact" data-action="nav" data-view="contact" class="hover:text-white transition">Contact</a></li>
+            <li><a href="#privacy" data-action="nav" data-view="privacy" class="hover:text-white transition">Privacy</a></li>
+            <li><a href="#terms" data-action="nav" data-view="terms" class="hover:text-white transition">Terms</a></li>
           </ul>
         </div>
       </div>
 
-      <div class="pt-6 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-slate-500">
-        <p>© <span id="footer-year">2026</span> SMMA India Directory. All rights reserved.</p>
-        <p class="font-mono">Hosted on Vercel · Mumbai DB (ap-south-1)</p>
+      <div class="pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-2 font-index text-[11px] text-[#7f95b5]">
+        <p>© <span id="footer-year">2026</span> SMMA India</p>
+        <p>Vercel · Supabase ap-south-1</p>
       </div>
     </div>
   </footer>
 
-  <!-- App Script -->
   <script src="./assets/app.js"></script>
 </body>
 </html>
